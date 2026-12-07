@@ -1,0 +1,97 @@
+{
+  "engine_ready": true,
+  "has_trained_weights": true,
+  "gradcam_verified": true,
+  "fft_verified": true,
+  "robustness_verified": true,
+  "metadata_verified": true,
+  "native_resolution": 288,
+  "demo_samples_native_res": {
+    "authentic_real": {
+      "verdict": "likely_real",
+      "probability": 0.0428,
+      "calibrated_probability": 0.0428,
+      "confidence_level": "high",
+      "uncertain": false,
+      "spatial_available": true,
+      "attribution_concentration": 0.6729,
+      "target_layer": "ConvNeXtStage[3].ConvNeXtBlock[2]",
+      "spectral_available": true,
+      "high_freq_ratio": 0.3264,
+      "stability_score": 0.978,
+      "metadata_available": true
+    },
+    "synthetic_ai": {
+      "verdict": "likely_ai_generated",
+      "probability": 0.9805,
+      "calibrated_probability": 0.9805,
+      "confidence_level": "medium",
+      "uncertain": false,
+      "spatial_available": true,
+      "attribution_concentration": 0.9111,
+      "target_layer": "ConvNeXtStage[3].ConvNeXtBlock[2]",
+      "spectral_available": true,
+      "high_freq_ratio": 0.3085,
+      "stability_score": 0.9581,
+      "metadata_available": true
+    },
+    "borderline_uncertain": {
+      "verdict": "uncertain",
+      "probability": 0.9984,
+      "calibrated_probability": 0.9984,
+      "confidence_level": "low",
+      "uncertain": true,
+      "spatial_available": true,
+      "attribution_concentration": 0.771,
+      "target_layer": "ConvNeXtStage[3].ConvNeXtBlock[2]",
+      "spectral_available": true,
+      "high_freq_ratio": 0.3263,
+      "stability_score": 0.5481,
+      "metadata_available": true
+    }
+  },
+  "demo_samples_dropin_224": {
+    "authentic_real": {
+      "verdict": "likely_real",
+      "probability": 0.3477,
+      "calibrated_probability": 0.3477,
+      "confidence_level": "medium",
+      "uncertain": false,
+      "spatial_available": true,
+      "attribution_concentration": 0.6729,
+      "target_layer": "ConvNeXtStage[3].ConvNeXtBlock[2]",
+      "spectral_available": true,
+      "high_freq_ratio": 0.3264,
+      "stability_score": 0.7507,
+      "metadata_available": true
+    },
+    "synthetic_ai": {
+      "verdict": "likely_ai_generated",
+      "probability": 0.9858,
+      "calibrated_probability": 0.9858,
+      "confidence_level": "medium",
+      "uncertain": false,
+      "spatial_available": true,
+      "attribution_concentration": 0.9111,
+      "target_layer": "ConvNeXtStage[3].ConvNeXtBlock[2]",
+      "spectral_available": true,
+      "high_freq_ratio": 0.3085,
+      "stability_score": 0.9859,
+      "metadata_available": true
+    },
+    "borderline_uncertain": {
+      "verdict": "likely_ai_generated",
+      "probability": 0.9991,
+      "calibrated_probability": 0.9991,
+      "confidence_level": "medium",
+      "uncertain": false,
+      "spatial_available": true,
+      "attribution_concentration": 0.771,
+      "target_layer": "ConvNeXtStage[3].ConvNeXtBlock[2]",
+      "spectral_available": true,
+      "high_freq_ratio": 0.3263,
+      "stability_score": 0.9247,
+      "metadata_available": true
+    }
+  }
+}

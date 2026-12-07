@@ -1,0 +1,230 @@
+{
+  "model": "expB_imagenet_pretrained_288",
+  "temperature": 1.61709,
+  "total_eval": 22663,
+  "total_fp": 317,
+  "total_fn": 359,
+  "fp_inside_uncertain_corridor": 70,
+  "fn_inside_uncertain_corridor": 78,
+  "by_cohort": {
+    "cifake_32x32": {
+      "total": 16258,
+      "fp_count": 253,
+      "fn_count": 236,
+      "fp_in_corridor": 57,
+      "fn_in_corridor": 64,
+      "fp_mean_conf": 0.7384,
+      "fn_mean_conf": 0.7242,
+      "fp_median_max_dim": 32,
+      "fn_median_max_dim": 32
+    },
+    "composite_faces_600x600": {
+      "total": 304,
+      "fp_count": 28,
+      "fn_count": 28,
+      "fp_in_corridor": 3,
+      "fn_in_corridor": 3,
+      "fp_mean_conf": 0.8331,
+      "fn_mean_conf": 0.8012,
+      "fp_median_max_dim": 600,
+      "fn_median_max_dim": 600
+    },
+    "faces_256x256": {
+      "total": 5888,
+      "fp_count": 27,
+      "fn_count": 82,
+      "fp_in_corridor": 7,
+      "fn_in_corridor": 10,
+      "fp_mean_conf": 0.7575,
+      "fn_mean_conf": 0.7928,
+      "fp_median_max_dim": 256,
+      "fn_median_max_dim": 256
+    },
+    "web_art_photos_hires": {
+      "total": 213,
+      "fp_count": 9,
+      "fn_count": 13,
+      "fp_in_corridor": 3,
+      "fn_in_corridor": 1,
+      "fp_mean_conf": 0.7495,
+      "fn_mean_conf": 0.7802,
+      "fp_median_max_dim": 1300,
+      "fn_median_max_dim": 960
+    }
+  },
+  "sample_high_res_fps": [
+    {
+      "global_idx": 152702,
+      "orig_path": "what-color-paintings-sell-best.jpg",
+      "dims": "1534x949",
+      "format": "JPEG",
+      "p_cal": 0.9991
+    },
+    {
+      "global_idx": 98548,
+      "orig_path": "172711.jpg",
+      "dims": "867x1300",
+      "format": "JPEG",
+      "p_cal": 0.9313
+    },
+    {
+      "global_idx": 131758,
+      "orig_path": "mediaonmedia-most-influential-person-in-media-19455.jpg",
+      "dims": "716x402",
+      "format": "JPEG",
+      "p_cal": 0.8912
+    },
+    {
+      "global_idx": 131438,
+      "orig_path": "71.jpg",
+      "dims": "1920x1200",
+      "format": "JPEG",
+      "p_cal": 0.8387
+    },
+    {
+      "global_idx": 131657,
+      "orig_path": "famous-paintings-fb.png",
+      "dims": "1200x630",
+      "format": "PNG",
+      "p_cal": 0.7529
+    },
+    {
+      "global_idx": 131601,
+      "orig_path": "arash-zia-artw3.jpg",
+      "dims": "1920x2549",
+      "format": "JPEG",
+      "p_cal": 0.6574
+    },
+    {
+      "global_idx": 131607,
+      "orig_path": "bear-painting-abstract-animal-art-kent-paulette.jpg",
+      "dims": "2048x1649",
+      "format": "JPEG",
+      "p_cal": 0.5793
+    },
+    {
+      "global_idx": 131489,
+      "orig_path": "Africa-2.png",
+      "dims": "795x460",
+      "format": "PNG",
+      "p_cal": 0.5727
+    },
+    {
+      "global_idx": 131490,
+      "orig_path": "Animals-Names-Explore-List-of-100-Names-in-English.png",
+      "dims": "750x950",
+      "format": "PNG",
+      "p_cal": 0.5234
+    }
+  ],
+  "sample_high_res_fns": [
+    {
+      "global_idx": 15661,
+      "orig_path": "24.jpg",
+      "dims": "1024x768",
+      "format": "JPEG",
+      "p_cal": 0.004
+    },
+    {
+      "global_idx": 58153,
+      "orig_path": "82.jpg",
+      "dims": "259x195",
+      "format": "JPEG",
+      "p_cal": 0.0063
+    },
+    {
+      "global_idx": 60357,
+      "orig_path": "avery_hero_1-800x450.jpg",
+      "dims": "800x450",
+      "format": "JPEG",
+      "p_cal": 0.0092
+    },
+    {
+      "global_idx": 60231,
+      "orig_path": "Image_7.jpg",
+      "dims": "1024x1024",
+      "format": "JPEG",
+      "p_cal": 0.0675
+    },
+    {
+      "global_idx": 81164,
+      "orig_path": "wn_landscape_66536f75-c67a-4be6-8124-1c4e1298f6c1-01-6507858fb212e-jpeg__880.jpg",
+      "dims": "880x880",
+      "format": "JPEG",
+      "p_cal": 0.1375
+    },
+    {
+      "global_idx": 11182,
+      "orig_path": "1a9B6fCE7uFAgaQDUMGFRqw.jpeg",
+      "dims": "1280x720",
+      "format": "JPEG",
+      "p_cal": 0.1643
+    },
+    {
+      "global_idx": 80583,
+      "orig_path": "macron-rev.jpg",
+      "dims": "1024x512",
+      "format": "JPEG",
+      "p_cal": 0.2796
+    },
+    {
+      "global_idx": 81108,
+      "orig_path": "on-ai-generated-beautiful-flowers-scenery-spring-season-background-293527034.jpg",
+      "dims": "800x800",
+      "format": "JPEG",
+      "p_cal": 0.3198
+    },
+    {
+      "global_idx": 81085,
+      "orig_path": "midjourney_v5_hero_2-800x450.jpg",
+      "dims": "800x450",
+      "format": "JPEG",
+      "p_cal": 0.3257
+    },
+    {
+      "global_idx": 60271,
+      "orig_path": "SC-AI-Woman-Off-Plat2-copy-1.jpg",
+      "dims": "1920x1080",
+      "format": "JPEG",
+      "p_cal": 0.3257
+    },
+    {
+      "global_idx": 60194,
+      "orig_path": "HD-wallpaper-artwork-midjourney-ai-ai-generated-nature-landscape-mountains-resolution.jpg",
+      "dims": "800x400",
+      "format": "JPEG",
+      "p_cal": 0.3658
+    },
+    {
+      "global_idx": 25887,
+      "orig_path": "331EB940-E464-438A-B10138CC86B39894_source.jpeg",
+      "dims": "2670x2100",
+      "format": "JPEG",
+      "p_cal": 0.3819
+    },
+    {
+      "global_idx": 38999,
+      "orig_path": "45 (2).jpg",
+      "dims": "960x540",
+      "format": "JPEG",
+      "p_cal": 0.4702
+    }
+  ],
+  "composite_difficulty_errors": {
+    "easy": {
+      "count": 40,
+      "fn_count": 6,
+      "fn_rate": 0.15
+    },
+    "mid": {
+      "count": 67,
+      "fn_count": 14,
+      "fn_rate": 0.209
+    },
+    "hard": {
+      "count": 36,
+      "fn_count": 8,
+      "fn_rate": 0.2222
+    }
+  }
+}

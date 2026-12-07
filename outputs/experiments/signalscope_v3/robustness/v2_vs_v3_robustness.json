@@ -1,0 +1,123 @@
+{
+  "v2": {
+    "sample_count": 600,
+    "conditions": {
+      "original": {
+        "roc_auc": 0.722,
+        "accuracy": 0.6283,
+        "fpr": 0.16,
+        "flip_rate": 0.0,
+        "mean_drift": 0.0
+      },
+      "jpeg_95": {
+        "roc_auc": 0.7224,
+        "accuracy": 0.635,
+        "fpr": 0.14,
+        "flip_rate": 0.0133,
+        "mean_drift": 0.0107
+      },
+      "jpeg_85": {
+        "roc_auc": 0.7174,
+        "accuracy": 0.625,
+        "fpr": 0.14,
+        "flip_rate": 0.0233,
+        "mean_drift": 0.0234
+      },
+      "jpeg_70": {
+        "roc_auc": 0.7197,
+        "accuracy": 0.6317,
+        "fpr": 0.11,
+        "flip_rate": 0.0467,
+        "mean_drift": 0.0449
+      },
+      "resize": {
+        "roc_auc": 0.6489,
+        "accuracy": 0.5583,
+        "fpr": 0.1433,
+        "flip_rate": 0.0867,
+        "mean_drift": 0.0867
+      },
+      "screenshot": {
+        "roc_auc": 0.6213,
+        "accuracy": 0.5333,
+        "fpr": 0.12,
+        "flip_rate": 0.1383,
+        "mean_drift": 0.1352
+      },
+      "light_edit": {
+        "roc_auc": 0.7049,
+        "accuracy": 0.6033,
+        "fpr": 0.16,
+        "flip_rate": 0.0583,
+        "mean_drift": 0.0611
+      }
+    },
+    "summary": {
+      "mean_degraded_auc": 0.6891,
+      "mean_flip_rate": 0.0611,
+      "mean_prob_drift": 0.0603,
+      "mean_authenticity_stability_score": 0.861
+    }
+  },
+  "v3_candidate": {
+    "sample_count": 600,
+    "conditions": {
+      "original": {
+        "roc_auc": 0.9731,
+        "accuracy": 0.925,
+        "fpr": 0.0667,
+        "flip_rate": 0.0,
+        "mean_drift": 0.0
+      },
+      "jpeg_95": {
+        "roc_auc": 0.9734,
+        "accuracy": 0.9267,
+        "fpr": 0.0667,
+        "flip_rate": 0.005,
+        "mean_drift": 0.0083
+      },
+      "jpeg_85": {
+        "roc_auc": 0.9738,
+        "accuracy": 0.925,
+        "fpr": 0.0667,
+        "flip_rate": 0.01,
+        "mean_drift": 0.0145
+      },
+      "jpeg_70": {
+        "roc_auc": 0.9724,
+        "accuracy": 0.92,
+        "fpr": 0.0933,
+        "flip_rate": 0.035,
+        "mean_drift": 0.0276
+      },
+      "resize": {
+        "roc_auc": 0.9437,
+        "accuracy": 0.8383,
+        "fpr": 0.0567,
+        "flip_rate": 0.1067,
+        "mean_drift": 0.1001
+      },
+      "screenshot": {
+        "roc_auc": 0.9301,
+        "accuracy": 0.8233,
+        "fpr": 0.0633,
+        "flip_rate": 0.1383,
+        "mean_drift": 0.1244
+      },
+      "light_edit": {
+        "roc_auc": 0.9623,
+        "accuracy": 0.8883,
+        "fpr": 0.0433,
+        "flip_rate": 0.0667,
+        "mean_drift": 0.0761
+      }
+    },
+    "summary": {
+      "mean_degraded_auc": 0.9593,
+      "mean_flip_rate": 0.0603,
+      "mean_prob_drift": 0.0585,
+      "mean_authenticity_stability_score": 0.8676
+    }
+  },
+  "v3_name": "expB_imagenet_pretrained_288"
+}
