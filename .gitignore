@@ -70,6 +70,7 @@ processed_data/
 *.tar.gz
 *.7z
 *.rar
+*.parquet
 
 # Model Checkpoints & Weights (Strict Hackathon Rule: Store externally / releases)
 checkpoints/

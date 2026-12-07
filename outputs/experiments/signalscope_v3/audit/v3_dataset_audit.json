@@ -1,0 +1,377 @@
+{
+  "audit_timestamp_utc": "2026-12-07T16:51:52.845733+00:00",
+  "elapsed_seconds": 134.43,
+  "dataset_location": "C:\\Programming\\SignalScope-data\\dataset_cache\\Hemg___ai-generated-vs-real-images-datasets\\default\\0.0.0\\e270a0ad14b3b18a80a78d64e8ad5ec3eb6f798c",
+  "dataset_identifier": "Hemg/AI-Generated-vs-Real-Images-Datasets",
+  "organizer_test_dir_untouched": true,
+  "disk_footprint": {
+    "hf_cache_bytes": 4117332770,
+    "dataset_cache_bytes": 1436573567,
+    "total_bytes": 5553906337,
+    "total_gb": 5.172,
+    "dataset_info_reported_size_bytes": 2808475022
+  },
+  "preliminary_vs_actual": {
+    "preliminary_reported_size_gb": 23.4,
+    "actual_disk_size_gb": 5.172,
+    "preliminary_reported_count": 220000,
+    "actual_row_count": 152710,
+    "preliminary_reported_resolution": "512x512 native",
+    "actual_resolution_summary": "109,815 images are 32x32 (71.91%); remaining 42,895 span multi-resolution photography/art up to 8495x7091"
+  },
+  "partitions_in_source": {
+    "train": {
+      "name": "train",
+      "num_bytes": 1436091184,
+      "num_examples": 152710,
+      "shard_lengths": [
+        77356,
+        54303,
+        21051
+      ],
+      "dataset_name": "ai-generated-vs-real-images-datasets"
+    }
+  },
+  "label_schema": {
+    "raw_names": [
+      "AiArtData",
+      "RealArt"
+    ],
+    "raw_counts": {
+      "AiArtData": 81174,
+      "RealArt": 71536
+    },
+    "canonical_mapping_note": "CRITICAL INVERSION FIXED: Source label 0='AiArtData' mapped to canonical 1 (FAKE/AI); Source label 1='RealArt' mapped to canonical 0 (REAL).",
+    "canonical_counts": {
+      "FAKE": 81174,
+      "REAL": 71536
+    },
+    "missing_or_invalid_labels": 0
+  },
+  "integrity": {
+    "total_rows": 152710,
+    "valid_readable_images": 152710,
+    "corrupted_or_unreadable": 0,
+    "corrupted_samples": []
+  },
+  "formats": {
+    "JPEG": 152553,
+    "PNG": 156,
+    "WEBP": 1
+  },
+  "color_modes": {
+    "RGB": 152627,
+    "RGBA": 52,
+    "P": 24,
+    "L": 7
+  },
+  "resolutions": {
+    "top_25_exact_resolutions": {
+      "32x32": 109815,
+      "256x256": 39429,
+      "600x600": 2047,
+      "1920x1080": 44,
+      "225x225": 36,
+      "275x183": 35,
+      "1024x1024": 33,
+      "1200x800": 24,
+      "297x170": 21,
+      "1920x1200": 21,
+      "1280x720": 20,
+      "300x168": 16,
+      "2560x1600": 15,
+      "1000x667": 14,
+      "1024x768": 13,
+      "259x194": 12,
+      "1200x675": 12,
+      "1600x1200": 12,
+      "1200x630": 11,
+      "512x512": 11,
+      "284x178": 9,
+      "800x800": 8,
+      "800x450": 8,
+      "480x360": 8,
+      "2000x1333": 8
+    },
+    "buckets_overall": {
+      "513-1024px": 2497,
+      ">2048px": 170,
+      "1025-2048px": 551,
+      "32x32": 109815,
+      "257-512px": 187,
+      "65-256px": 39479,
+      "512x512_exact": 11
+    },
+    "buckets_real": {
+      "1025-2048px": 269,
+      ">2048px": 127,
+      "32x32": 50000,
+      "513-1024px": 1284,
+      "257-512px": 63,
+      "512x512_exact": 2,
+      "65-256px": 19791
+    },
+    "buckets_fake": {
+      "513-1024px": 1213,
+      ">2048px": 43,
+      "1025-2048px": 282,
+      "32x32": 59815,
+      "257-512px": 124,
+      "65-256px": 19688,
+      "512x512_exact": 9
+    },
+    "width_stats": {
+      "min": 32,
+      "p25": 32,
+      "median": 32,
+      "p75": 256,
+      "p95": 256,
+      "max": 8495
+    },
+    "height_stats": {
+      "min": 32,
+      "p25": 32,
+      "median": 32,
+      "p75": 256,
+      "p95": 256,
+      "max": 7091
+    },
+    "aspect_ratio_stats": {
+      "min": 0.472,
+      "median": 1.0,
+      "max": 2.998
+    }
+  },
+  "duplicates_and_leakage": {
+    "exact_sha256": {
+      "unique_hashes": 151365,
+      "excess_duplicate_rows": 1345,
+      "rows_in_duplicate_groups": 2690,
+      "duplicate_sha_groups_total": 1345,
+      "intra_real_dup_groups": 1,
+      "intra_fake_dup_groups": 1344,
+      "cross_class_conflict_sha_groups": 0,
+      "cross_class_conflict_rows": 0
+    },
+    "near_duplicate_dhash": {
+      "unique_dhashes": 151047,
+      "exact_dhash_collision_groups": 1651,
+      "exact_dhash_excess_rows": 1663,
+      "lsh_candidate_pairs": 4966838,
+      "verified_near_dup_nonexact_pairs_hamming_le_4": 2060,
+      "near_dup_intra_class_pairs": 1956,
+      "near_dup_cross_class_pairs": 104
+    },
+    "unified_clusters": {
+      "total_unique_clusters_among_valid": 149412,
+      "conflicting_label_clusters": 92,
+      "rows_in_conflicting_clusters": 202
+    }
+  },
+  "provenance_and_metadata": {
+    "embedded_orig_path_nonempty": 152710,
+    "path_prefix_counts": {
+      "100.jpg": 2,
+      "1000 (10).jpg": 2,
+      "1000 (2).jpg": 2,
+      "1000 (3).jpg": 2,
+      "1000 (4).jpg": 2,
+      "1000 (5).jpg": 2,
+      "1000 (6).jpg": 2,
+      "1000 (7).jpg": 2,
+      "1000 (8).jpg": 2,
+      "1000 (9).jpg": 2,
+      "1000.jpg": 2,
+      "1001 (10).jpg": 2,
+      "1001 (2).jpg": 2,
+      "1001 (3).jpg": 2,
+      "1001 (4).jpg": 2,
+      "1001 (5).jpg": 2,
+      "1001 (6).jpg": 2,
+      "1001 (7).jpg": 2,
+      "1001 (8).jpg": 2,
+      "1001 (9).jpg": 2
+    },
+    "exif_presence": {
+      "fake": 137,
+      "real": 220
+    },
+    "camera_hardware_presence": {
+      "fake": 6,
+      "real": 48
+    },
+    "top_camera_makes": {
+      "real:Canon": 20,
+      "real:NIKON CORPORATION": 14,
+      "real:SONY": 6,
+      "fake:NIKON CORPORATION": 1,
+      "fake:BeFunky": 1,
+      "fake:Phase One": 1,
+      "real:Hasselblad": 1,
+      "real:Hewlett-Packard": 1,
+      "real:Minolta Co., Ltd.": 1,
+      "real:Xiaomi\u0000": 1,
+      "real:EPSON": 1,
+      "real:EASTMAN KODAK COMPANY": 1,
+      "real:FUJIFILM": 1
+    },
+    "top_software_hits": {
+      "fake:adobe": 64,
+      "real:adobe": 51,
+      "real:Google": 35,
+      "real:http://wallup.net": 9,
+      "real:Adobe Photoshop CS6 (Macintosh)": 5,
+      "fake:Adobe Photoshop CC 2019 (Macintosh)": 3,
+      "fake:Adobe Photoshop 22.5 (Macintosh)": 3,
+      "fake:stability.ai": 3,
+      "fake:Adobe Photoshop 24.0 (Macintosh)": 3,
+      "real:Adobe Photoshop CS5 Windows": 3,
+      "real:Adobe Photoshop CS2 Windows": 3,
+      "real:Adobe Photoshop CS4 Windows": 3,
+      "real:Adobe Photoshop CC 2018 (Windows)": 3,
+      "real:Adobe Photoshop CS6 (Windows)": 3,
+      "fake:Adobe Photoshop CS6 (Windows)": 2,
+      "fake:Luminar 4": 2,
+      "fake:Adobe Bridge 2022 (Windows)": 2,
+      "fake:Adobe Photoshop 24.3 (Macintosh)": 2,
+      "fake:Adobe Photoshop 23.5 (Macintosh)": 2,
+      "fake:Google": 2
+    },
+    "generator_metadata_hints": {
+      "fake:gemini_gpt_ai": 1,
+      "fake:c2pa_ai": 1,
+      "real:c2pa_ai": 1
+    },
+    "dataset_card_license": "Unspecified in dataset_info.json"
+  },
+  "index_block_structure": [
+    {
+      "range": "0-9999",
+      "count": 10000,
+      "real_count": 0,
+      "fake_count": 10000,
+      "pct_32x32": 98.63,
+      "median_max_dim": 32
+    },
+    {
+      "range": "10000-19999",
+      "count": 10000,
+      "real_count": 0,
+      "fake_count": 10000,
+      "pct_32x32": 99.45,
+      "median_max_dim": 32
+    },
+    {
+      "range": "20000-29999",
+      "count": 10000,
+      "real_count": 0,
+      "fake_count": 10000,
+      "pct_32x32": 99.85,
+      "median_max_dim": 32
+    },
+    {
+      "range": "30000-39999",
+      "count": 10000,
+      "real_count": 0,
+      "fake_count": 10000,
+      "pct_32x32": 99.81,
+      "median_max_dim": 32
+    },
+    {
+      "range": "40000-49999",
+      "count": 10000,
+      "real_count": 0,
+      "fake_count": 10000,
+      "pct_32x32": 99.82,
+      "median_max_dim": 32
+    },
+    {
+      "range": "50000-59999",
+      "count": 10000,
+      "real_count": 0,
+      "fake_count": 10000,
+      "pct_32x32": 99.17,
+      "median_max_dim": 32
+    },
+    {
+      "range": "60000-69999",
+      "count": 10000,
+      "real_count": 0,
+      "fake_count": 10000,
+      "pct_32x32": 1.42,
+      "median_max_dim": 256
+    },
+    {
+      "range": "70000-79999",
+      "count": 10000,
+      "real_count": 0,
+      "fake_count": 10000,
+      "pct_32x32": 0.0,
+      "median_max_dim": 256
+    },
+    {
+      "range": "80000-89999",
+      "count": 10000,
+      "real_count": 8826,
+      "fake_count": 1174,
+      "pct_32x32": 88.21,
+      "median_max_dim": 32
+    },
+    {
+      "range": "90000-99999",
+      "count": 10000,
+      "real_count": 10000,
+      "fake_count": 0,
+      "pct_32x32": 98.96,
+      "median_max_dim": 32
+    },
+    {
+      "range": "100000-109999",
+      "count": 10000,
+      "real_count": 10000,
+      "fake_count": 0,
+      "pct_32x32": 99.22,
+      "median_max_dim": 32
+    },
+    {
+      "range": "110000-119999",
+      "count": 10000,
+      "real_count": 10000,
+      "fake_count": 0,
+      "pct_32x32": 99.75,
+      "median_max_dim": 32
+    },
+    {
+      "range": "120000-129999",
+      "count": 10000,
+      "real_count": 10000,
+      "fake_count": 0,
+      "pct_32x32": 99.85,
+      "median_max_dim": 32
+    },
+    {
+      "range": "130000-139999",
+      "count": 10000,
+      "real_count": 10000,
+      "fake_count": 0,
+      "pct_32x32": 14.01,
+      "median_max_dim": 256
+    },
+    {
+      "range": "140000-149999",
+      "count": 10000,
+      "real_count": 10000,
+      "fake_count": 0,
+      "pct_32x32": 0.0,
+      "median_max_dim": 256
+    },
+    {
+      "range": "150000-152709",
+      "count": 2710,
+      "real_count": 2710,
+      "fake_count": 0,
+      "pct_32x32": 0.0,
+      "median_max_dim": 256
+    }
+  ]
+}

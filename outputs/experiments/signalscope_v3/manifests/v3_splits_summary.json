@@ -1,0 +1,120 @@
+{
+  "seed": 42,
+  "total_clean_samples": 151163,
+  "total_unique_clusters": 149320,
+  "zero_leakage_verified": true,
+  "splits": {
+    "train": {
+      "total": 105803,
+      "real": 50004,
+      "fake": 55799,
+      "clusters": 104524,
+      "by_cohort": {
+        "cifake_32x32": {
+          "total": 75914,
+          "real": 34993,
+          "fake": 40921
+        },
+        "composite_faces_600x600": {
+          "total": 1418,
+          "real": 751,
+          "fake": 667
+        },
+        "faces_256x256": {
+          "total": 27486,
+          "real": 13795,
+          "fake": 13691
+        },
+        "web_art_photos_hires": {
+          "total": 985,
+          "real": 465,
+          "fake": 520
+        }
+      }
+    },
+    "val": {
+      "total": 15127,
+      "real": 7144,
+      "fake": 7983,
+      "clusters": 14932,
+      "by_cohort": {
+        "cifake_32x32": {
+          "total": 10831,
+          "real": 4991,
+          "fake": 5840
+        },
+        "composite_faces_600x600": {
+          "total": 202,
+          "real": 107,
+          "fake": 95
+        },
+        "faces_256x256": {
+          "total": 3949,
+          "real": 1978,
+          "fake": 1971
+        },
+        "web_art_photos_hires": {
+          "total": 145,
+          "real": 68,
+          "fake": 77
+        }
+      }
+    },
+    "calib": {
+      "total": 7570,
+      "real": 3578,
+      "fake": 3992,
+      "clusters": 7466,
+      "by_cohort": {
+        "cifake_32x32": {
+          "total": 5422,
+          "real": 2501,
+          "fake": 2921
+        },
+        "composite_faces_600x600": {
+          "total": 102,
+          "real": 54,
+          "fake": 48
+        },
+        "faces_256x256": {
+          "total": 1973,
+          "real": 989,
+          "fake": 984
+        },
+        "web_art_photos_hires": {
+          "total": 73,
+          "real": 34,
+          "fake": 39
+        }
+      }
+    },
+    "eval_locked": {
+      "total": 22663,
+      "real": 10712,
+      "fake": 11951,
+      "clusters": 22398,
+      "by_cohort": {
+        "cifake_32x32": {
+          "total": 16258,
+          "real": 7492,
+          "fake": 8766
+        },
+        "composite_faces_600x600": {
+          "total": 304,
+          "real": 161,
+          "fake": 143
+        },
+        "faces_256x256": {
+          "total": 5888,
+          "real": 2959,
+          "fake": 2929
+        },
+        "web_art_photos_hires": {
+          "total": 213,
+          "real": 100,
+          "fake": 113
+        }
+      }
+    }
+  }
+}
