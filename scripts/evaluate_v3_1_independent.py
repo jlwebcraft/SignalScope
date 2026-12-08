@@ -162,6 +162,9 @@ def main() -> None:
             "by_format": {},
             "by_resolution_bucket": {},
             "matched_jpeg90_photo_vs_ai": {},
+            "matched_png_photo_vs_ai": {},
+            "matched_res512_jpeg90_photo_vs_ai": {},
+            "coco_heavy_jpeg60": {},
         }
 
         # Clean Photo vs Unseen AI slice (excluding non-photo art/infographics/UI to test pure photo vs AI)
@@ -213,9 +216,18 @@ def main() -> None:
             if np.sum(rm) >= 20:
                 m_entry["by_resolution_bucket"][bname] = compute_bundle(y_all[rm], p_all[rm])
 
-        # Format-matched JPEG Q=90 Photo vs Unseen AI check
+        # Format-matched & resolution-matched controls + heavy JPEG compression on independent COCO real photos
         ym, pm = predict_probs(m_obj, temp, ControlledInterventionDataset(matched_ctrl_df, res, "JPEG", 90), device)
         m_entry["matched_jpeg90_photo_vs_ai"] = compute_bundle(ym, pm)
+
+        yp_m, pp_m = predict_probs(m_obj, temp, ControlledInterventionDataset(matched_ctrl_df, res, "PNG", 90), device)
+        m_entry["matched_png_photo_vs_ai"] = compute_bundle(yp_m, pp_m)
+
+        yr_m, pr_m = predict_probs(m_obj, temp, ControlledInterventionDataset(matched_ctrl_df, res, "JPEG", 90, 512), device)
+        m_entry["matched_res512_jpeg90_photo_vs_ai"] = compute_bundle(yr_m, pr_m)
+
+        yc60, pc60 = predict_probs(m_obj, temp, ControlledInterventionDataset(real_coco, res, "JPEG", 60), device)
+        m_entry["coco_heavy_jpeg60"] = compute_bundle(yc60, pc60)
 
         out["models"][mname] = m_entry
         print(

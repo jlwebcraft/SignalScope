@@ -80,7 +80,8 @@ def build_prior_hash_index() -> Tuple[Set[str], Dict[int, List[int]], List[Tuple
         sha_set.add(str(s))
         all_dhashes.append((int(d), "hemg"))
 
-    # 2. External train pool + Dev benchmark
+    # 2. Used external train pool (strictly datasets actually sampled in training) + Dev benchmark
+    used_ext_sources = {"flickr30k_train", "tiny_genimage_train", "thermostatic_recraft3", "thermostatic_zimage"}
     for mname, tag in [
         ("v3_1_external_train_pool.parquet", "ext_train"),
         ("v3_1_external_benchmark.parquet", "dev_benchmark"),
@@ -89,6 +90,9 @@ def build_prior_hash_index() -> Tuple[Set[str], Dict[int, List[int]], List[Tuple
         if not mp.exists():
             continue
         mdf = pd.read_parquet(mp)
+        if mname == "v3_1_external_train_pool.parquet":
+            # parvesh_ai_vs_real (unused in any training) was empirically verified to be COCO val2017-derived
+            mdf = mdf[mdf["source_dataset"].isin(used_ext_sources)]
         for p, grp in mdf.groupby("parquet_path"):
             cols = sorted(grp["image_col"].unique().tolist())
             tbl = pq.read_table(p, columns=cols)
@@ -272,11 +276,25 @@ def acquire_and_audit() -> None:
         ingest_row("rapidata_57models", "unseen_modern_ai", "cc-by-4.0", str(rap_p), idx, "image1", 1, str(m1_list[idx]), i1_col[idx].as_py())
         ingest_row("rapidata_57models", "unseen_modern_ai", "cc-by-4.0", str(rap_p), idx, "image2", 1, str(m2_list[idx]), i2_col[idx].as_py())
 
-    # 7. Thermostatic Qwen-Image-2512 (Apache-2.0, 100% unseen frontier diffusion model)
-    qw_p = dl("Thermostatic/frontier-synthetic-images-2026", "data/train-recent-Qwen-Qwen-Image-2512.parquet", "qwen_image_2512")
-    qw_col = load_parquet_image_col(str(qw_p), "image")
-    for idx in range(len(qw_col)):
-        ingest_row("qwen_image_2512", "unseen_modern_ai", "apache-2.0", str(qw_p), idx, "image", 1, "Qwen-Image-2512", qw_col[idx].as_py())
+    # 7. Thermostatic Qwen-Image-2512, Sana-Sprint-1.6B, and FLUX.2-klein-4B (100% unseen frontier models)
+    for fname, sub_dir, gen_label in [
+        ("data/train-recent-Qwen-Qwen-Image-2512.parquet", "qwen_image_2512", "Qwen-Image-2512"),
+        ("data/train-recent-Efficient-Large-Model-Sana_Sprint_1.6B_1024px_diffusers.parquet", "sana_sprint_1_6b", "Sana-Sprint-1.6B"),
+        ("data/train-recent-black-forest-labs-FLUX.2-klein-4B.parquet", "flux2_klein_4b", "FLUX.2-klein-4B"),
+    ]:
+        gen_p = dl("Thermostatic/frontier-synthetic-images-2026", fname, sub_dir)
+        gen_col = load_parquet_image_col(str(gen_p), "image")
+        for idx in range(len(gen_col)):
+            ingest_row(sub_dir, "unseen_modern_ai", "apache-2.0", str(gen_p), idx, "image", 1, gen_label, gen_col[idx].as_py())
+
+    # 8. Rapidata Coherence Dataset shard 1 (CDLA-Permissive-2.0: SD3 / MJ / FLUX / DALL-E)
+    coh_p = dl("Rapidata/Flux_SD3_MJ_Dalle_Human_Coherence_Dataset", "data/train_0001-00000-of-00001.parquet", "rapidata_coherence")
+    coh_tbl = pq.read_table(str(coh_p), columns=["image1", "image2", "model1", "model2"])
+    cm1, cm2 = coh_tbl["model1"].to_pylist(), coh_tbl["model2"].to_pylist()
+    ci1, ci2 = coh_tbl["image1"], coh_tbl["image2"]
+    for idx in range(len(cm1)):
+        ingest_row("rapidata_coherence", "unseen_modern_ai", "cdla-permissive-2.0", str(coh_p), idx, "image1", 1, str(cm1[idx]), ci1[idx].as_py())
+        ingest_row("rapidata_coherence", "unseen_modern_ai", "cdla-permissive-2.0", str(coh_p), idx, "image2", 1, str(cm2[idx]), ci2[idx].as_py())
 
     out_df = pd.DataFrame(records)
     out_manifest = MANIFEST_DIR / "v3_1_independent_holdout.parquet"
