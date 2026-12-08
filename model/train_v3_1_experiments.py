@@ -80,6 +80,7 @@ def run_v31_experiment(
     grad_accum_steps: int = 2,
     label_smoothing: float = 0.0,
     use_external_train: bool = False,
+    selection_metric: str = "auc_fpr",
     seed: int = 42,
 ) -> Dict[str, Any]:
     set_seed(seed)
@@ -101,12 +102,19 @@ def run_v31_experiment(
     metric_path.parent.mkdir(parents=True, exist_ok=True)
 
     exp_b_ckpt = V3_OUT_DIR / "checkpoints" / "expB_imagenet_pretrained_288" / "best_model.pt"
+    exp_31c_ckpt = V31_OUT_DIR / "checkpoints" / "exp31C_photo_resilient_aug_288" / "best_model.pt"
     if init_mode == "expB":
         model = build_convnext_tiny(pretrained=False).to(device)
         ckpt = torch.load(exp_b_ckpt, map_location=device, weights_only=False)
         state = ckpt.get("state_dict", ckpt)
         model.load_state_dict({k.replace("module.", ""): v for k, v in state.items()})
         init_desc = f"Warm-start from v3 expB ({compute_file_sha256(exp_b_ckpt)[:12]})"
+    elif init_mode == "exp31C":
+        model = build_convnext_tiny(pretrained=False).to(device)
+        ckpt = torch.load(exp_31c_ckpt, map_location=device, weights_only=False)
+        state = ckpt.get("state_dict", ckpt)
+        model.load_state_dict({k.replace("module.", ""): v for k, v in state.items()})
+        init_desc = f"Warm-start from exp31C ({compute_file_sha256(exp_31c_ckpt)[:12]})"
     elif init_mode == "imagenet":
         model = build_convnext_tiny(pretrained=True).to(device)
         init_desc = "Pretrained ImageNet ConvNeXt-Tiny (convnext_tiny.in12k_ft_in1k)"
@@ -210,10 +218,14 @@ def run_v31_experiment(
         )
         ep_dur = time.time() - ep_t0
 
-        # Composite model selection: Cohort-Balanced Macro AUC minus gentle FPR penalty on real images
+        # Composite model selection: Cohort-Balanced Macro AUC minus gentle penalty
         macro_auc = float(val_res["cohort_balanced_macro"]["macro_roc_auc"])
         mean_fpr = float(val_res["cohort_balanced_macro"]["mean_fpr"])
-        selection_score = macro_auc - 0.10 * mean_fpr
+        val_loss = float(val_res["overall"]["loss"])
+        if selection_metric == "auc_loss":
+            selection_score = macro_auc - 0.15 * val_loss
+        else:
+            selection_score = macro_auc - 0.10 * mean_fpr
 
         ep_record = {
             "epoch": epoch,
@@ -355,6 +367,18 @@ EXPERIMENTS: Dict[str, Dict[str, Any]] = {
         "max_epochs": 5,
         "label_smoothing": 0.03,
         "use_external_train": True,
+    },
+    "exp31F": {
+        "exp_name": "exp31F_diverse_refined_288",
+        "init_mode": "exp31C",
+        "aug_profile": "format_debiased_resilient",
+        "loss_mode": "label_smoothed_weighted_bce",
+        "weight_mode": "fp_aware",
+        "learning_rate": 2.0e-5,
+        "max_epochs": 4,
+        "label_smoothing": 0.02,
+        "use_external_train": True,
+        "selection_metric": "auc_loss",
     },
 }
 
