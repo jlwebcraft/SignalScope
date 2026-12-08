@@ -261,6 +261,7 @@ def evaluate_external_robustness(
 def evaluate_all_candidates(
     target_models: Optional[List[str]] = None,
     run_robustness_for: Optional[List[str]] = None,
+    merge_existing: bool = False,
 ) -> Dict[str, Any]:
     t0 = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -445,6 +446,16 @@ def evaluate_all_candidates(
     comp_dir = V31_OUT_DIR / "comparisons"
     comp_dir.mkdir(parents=True, exist_ok=True)
     out_path = comp_dir / "v3_1_full_evaluation.json"
+    if merge_existing and out_path.exists():
+        with open(out_path, "r", encoding="utf-8") as ef:
+            prev = json.load(ef)
+        merged_models = prev.get("models", {})
+        merged_models.update(results["models"])
+        results["models"] = merged_models
+        if "robustness" in prev:
+            prev_rob = prev["robustness"]
+            prev_rob.update(results.get("robustness", {}))
+            results["robustness"] = prev_rob
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
     print(f"\nSaved full evaluation report in {results['elapsed_seconds']}s -> {out_path}", flush=True)
@@ -455,8 +466,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", nargs="*", default=None)
     parser.add_argument("--robustness-models", nargs="*", default=None)
+    parser.add_argument("--merge-existing", action="store_true")
     args = parser.parse_args()
-    evaluate_all_candidates(target_models=args.models, run_robustness_for=args.robustness_models)
+    evaluate_all_candidates(
+        target_models=args.models,
+        run_robustness_for=args.robustness_models,
+        merge_existing=args.merge_existing,
+    )
 
 
 if __name__ == "__main__":
