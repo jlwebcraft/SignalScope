@@ -1,0 +1,47 @@
+{
+  "total_clean_external_train_samples": 10521,
+  "skipped_overlap_with_eval_or_hemg": 1,
+  "zero_overlap_verified": true,
+  "by_source": {
+    "flickr30k_train": {
+      "total": 4163,
+      "real": 4163,
+      "fake": 0
+    },
+    "parvesh_ai_vs_real": {
+      "total": 4000,
+      "real": 4000,
+      "fake": 0
+    },
+    "thermostatic_recraft3": {
+      "total": 108,
+      "real": 0,
+      "fake": 108
+    },
+    "thermostatic_zimage": {
+      "total": 250,
+      "real": 0,
+      "fake": 250
+    },
+    "tiny_genimage_train": {
+      "total": 2000,
+      "real": 1000,
+      "fake": 1000
+    }
+  },
+  "by_generator_family": {
+    "flickr30k_train|authentic_flickr_photo|label=0": 4163,
+    "parvesh_ai_vs_real|real_parvesh|label=0": 4000,
+    "thermostatic_recraft3|recraft3|label=1": 108,
+    "thermostatic_zimage|z-image-turbo|label=1": 250,
+    "tiny_genimage_train|ADM|label=1": 143,
+    "tiny_genimage_train|BigGAN|label=1": 143,
+    "tiny_genimage_train|GLIDE|label=1": 143,
+    "tiny_genimage_train|Midjourney|label=1": 143,
+    "tiny_genimage_train|Real|label=0": 1000,
+    "tiny_genimage_train|SD15|label=1": 143,
+    "tiny_genimage_train|VQDM|label=1": 143,
+    "tiny_genimage_train|Wukong|label=1": 142
+  },
+  "elapsed_seconds": 333.38
+}

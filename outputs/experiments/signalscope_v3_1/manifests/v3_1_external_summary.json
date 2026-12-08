@@ -1,0 +1,79 @@
+{
+  "total_unique_external_images": 7036,
+  "zero_overlap_with_hemg_sha256": true,
+  "by_source": {
+    "flickr30k_test": {
+      "total": 3236,
+      "real": 3236,
+      "fake": 0
+    },
+    "rapidata_modern_gen": {
+      "total": 2050,
+      "real": 0,
+      "fake": 2050
+    },
+    "tiny_genimage_val": {
+      "total": 1750,
+      "real": 875,
+      "fake": 875
+    }
+  },
+  "by_generator_family": {
+    "flickr30k_test|authentic_flickr_photo|label=0": 3236,
+    "rapidata_modern_gen|dalle-3|label=1": 1014,
+    "rapidata_modern_gen|flux|label=1": 1036,
+    "tiny_genimage_val|ADM|label=1": 125,
+    "tiny_genimage_val|BigGAN|label=1": 125,
+    "tiny_genimage_val|GLIDE|label=1": 125,
+    "tiny_genimage_val|Midjourney|label=1": 125,
+    "tiny_genimage_val|Real|label=0": 875,
+    "tiny_genimage_val|SD15|label=1": 125,
+    "tiny_genimage_val|VQDM|label=1": 125,
+    "tiny_genimage_val|Wukong|label=1": 125
+  },
+  "downloads": [
+    {
+      "dataset": "hezarai/flickr30k-fa",
+      "file": "data/test-00000-of-00001.parquet",
+      "license": "apache-2.0",
+      "local_path": "C:\\Programming\\SignalScope-data\\external\\flickr30k_test\\data\\test-00000-of-00001.parquet",
+      "elapsed_sec": 0.7
+    },
+    {
+      "dataset": "Rapidata/700k_Human_Preference_Dataset_FLUX_SD3_MJ_DALLE3",
+      "file": "data/train_0001-00000-of-00001.parquet",
+      "license": "cdla-permissive-2.0",
+      "local_path": "C:\\Programming\\SignalScope-data\\external\\rapidata_flux_sd3_mj_dalle3\\data\\train_0001-00000-of-00001.parquet",
+      "elapsed_sec": 0.44
+    },
+    {
+      "dataset": "Rapidata/700k_Human_Preference_Dataset_FLUX_SD3_MJ_DALLE3",
+      "file": "data/train_0002-00000-of-00001.parquet",
+      "license": "cdla-permissive-2.0",
+      "local_path": "C:\\Programming\\SignalScope-data\\external\\rapidata_flux_sd3_mj_dalle3\\data\\train_0002-00000-of-00001.parquet",
+      "elapsed_sec": 153.41
+    },
+    {
+      "dataset": "Rapidata/700k_Human_Preference_Dataset_FLUX_SD3_MJ_DALLE3",
+      "file": "data/train_0003-00000-of-00001.parquet",
+      "license": "cdla-permissive-2.0",
+      "local_path": "C:\\Programming\\SignalScope-data\\external\\rapidata_flux_sd3_mj_dalle3\\data\\train_0003-00000-of-00001.parquet",
+      "elapsed_sec": 155.36
+    },
+    {
+      "dataset": "Rapidata/700k_Human_Preference_Dataset_FLUX_SD3_MJ_DALLE3",
+      "file": "data/train_0004-00000-of-00001.parquet",
+      "license": "cdla-permissive-2.0",
+      "local_path": "C:\\Programming\\SignalScope-data\\external\\rapidata_flux_sd3_mj_dalle3\\data\\train_0004-00000-of-00001.parquet",
+      "elapsed_sec": 155.92
+    },
+    {
+      "dataset": "TheKernel01/Tiny-GenImage",
+      "file": "data/validation-00000-of-00004.parquet",
+      "license": "cc-by-nc-sa-4.0",
+      "local_path": "C:\\Programming\\SignalScope-data\\external\\tiny_genimage_val\\data\\validation-00000-of-00004.parquet",
+      "elapsed_sec": 330.02
+    }
+  ],
+  "elapsed_seconds": 849.56
+}
