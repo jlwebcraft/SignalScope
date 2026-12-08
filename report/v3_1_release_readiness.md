@@ -60,3 +60,22 @@ Verified via [`scripts/analyze_v3_1_failures_and_compat.py`](../scripts/analyze_
 **Staging Caveats Before Future Traffic Cutover (Pending Explicit User Approval)**:
 1. Package/upload `exp31F_diverse_refined_288/best_model.pt` (`bfc66c52e527bec8a26d30d6d14d17350bbb6944a8f678b52574a66aa7e43736`) and `temperature_scaler_v3_1.json` (`T=0.974612`) cleanly as a versioned release asset alongside `signalscope-v2`, register `signalscope-v3.1` in `app/inference/artifacts.py`, deploy a zero-traffic Cloud Run canary revision first, verify live `/api/v1/info` and `/api/v1/predict` latency on Cloud Run CPU, and monitor before shifting production traffic from `signalscope-v2`.
 2. Note minor license tracking: `exp31E` and `exp31F` included a disjoint train shard from `TheKernel01/Tiny-GenImage` (`cc-by-nc-sa-4.0`, non-commercial research). If SignalScope plans purely commercial redistribution without NC terms later, re-run the `exp31F` recipe substituting commercial-permissive multi-generator shards (`Apache-2.0` / `CDLA-Permissive-2.0` / `MIT`)—an audit item already enabled by our dataset provenance manifest.
+
+---
+
+## 5. Independent Validation Audit Addendum (December 8, 2026 — `feat/v3-1-independent-validation`)
+
+> [!WARNING]
+> **REVISED GATE DECISION — `C. MATERIAL WEAKNESSES DETECTED; DO NOT STAGE OR DEPLOY exp31F`**  
+> Active production remains **`signalscope-v2`** (`47f6b2a19d6113d25028b1434d5c830a4521830621a44f76af43acd6be55178d`). Full details: [`v3_1_independent_validation_audit.md`](v3_1_independent_validation_audit.md), [`v3_1_licensing_audit.md`](v3_1_licensing_audit.md), [`v3_1_source_bias_analysis.md`](v3_1_source_bias_analysis.md).
+
+Subsequent independent validation on **`3,676` newly acquired zero-overlap images** (`v3_1_independent_holdout.parquet`, verified zero SHA-256 and zero dHash $\le 4$ overlap with `164,922` prior hashes) and a formal commercial licensing audit invalidated the earlier staging recommendation:
+
+1. **Catastrophic Non-Photographic Authentic False Positives (`82%–95%` FPR)**:
+   - While `exp31F` excels on camera photos (`COCO val2017`: `2.58%` FPR; `Matched JPEG Q=90 Photo-vs-AI`: `0.9193` AUC) and museum paintings (`Rijksmuseum`: `8.59%` FPR), it flags **`82.33%` (`494/600`) of authentic charts (`ChartQAPro`)**, **`84.14%` (`419/498`) of authentic infographics (`InfoVQA`)**, and **`95.12%` (`195/205`) of authentic UI screenshots (`ScreenSpot`)** as AI-generated—compared with `0.17%`, `3.61%`, and `0.00%` for production `signalscope-v2`.
+   - Full `3,676`-image independent holdout `ROC-AUC` drops to **`0.6509`** (below `signalscope-v2`'s `0.6947`), with overall `FPR = 40.46%`.
+2. **Unseen Modern Generator Recall Gap (`56.50%`)**:
+   - Across `777` completely unseen frontier renders (`Qwen-Image-2512`, `FLUX.2-klein-4B`, `Sana-Sprint-1.6B`, `Rapidata 57-model`), `exp31F` reaches `0.9186` 3-generator mean AUC vs COCO but only **`56.50%` recall at `0.50`** (`33.61%` on `Qwen-Image-2512`, `58.62%` on `Sana-Sprint-1.6B`, `66.53%` on `FLUX.2-klein-4B`).
+3. **Commercial Licensing Blocker (`CC-BY-NC-SA-4.0`)**:
+   - `exp31F` trained on `TheKernel01/Tiny-GenImage` (`CC-BY-NC-SA-4.0`), `Hemg` (unspecified), and `Flickr30k` (research-only photo corpus), blocking commercial product deployment without clean retraining.
+
