@@ -11,6 +11,7 @@ Generates:
 """
 
 import argparse
+import gc
 import hashlib
 import json
 from pathlib import Path
@@ -187,6 +188,10 @@ def run_analysis(best_exp: str, models_to_plot: List[str]) -> None:
         probs_for_rel[m_key] = probs_all[bal_mask]
         if m_key == best_exp:
             best_eval_probs = probs_all
+        del m_obj
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
     plot_reliability_comparison(y_bal, probs_for_rel, cal_dir / "reliability_diagram_v3_1.png")
     plot_model_comparison_charts(eval_json, models_to_plot, V31_OUT_DIR / "comparisons" / "v3_1_comparison_chart.png")

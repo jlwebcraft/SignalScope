@@ -64,23 +64,27 @@ from scripts.evaluate_v3_candidates import (
 
 
 class ExternalParquetDataset(Dataset):
-    """Loads external benchmark images directly from their cached Parquet shards."""
+    """Loads external benchmark images directly from their cached Parquet shards cleanly via PyArrow."""
 
     def __init__(self, df: pd.DataFrame, image_size: int, transform_fn=None) -> None:
+        import pyarrow.parquet as pq
+
         self.df = df.reset_index(drop=True)
         self.tensor_tf = get_v3_1_transforms(image_size=image_size, is_training=False)
         self.transform_fn = transform_fn
-        self._tables: Dict[str, pd.DataFrame] = {}
-        for p in self.df["parquet_path"].unique():
-            self._tables[p] = pd.read_parquet(p)
+        self._cols_by_path: Dict[str, Dict[str, Any]] = {}
+        for p, grp in self.df.groupby("parquet_path"):
+            needed_cols = sorted(grp["image_col"].unique().tolist())
+            tbl = pq.read_table(p, columns=needed_cols)
+            self._cols_by_path[p] = {c: tbl[c] for c in needed_cols}
 
     def __len__(self) -> int:
         return len(self.df)
 
     def __getitem__(self, idx: int) -> Tuple[torch.Tensor, int]:
         row = self.df.iloc[idx]
-        tbl = self._tables[row["parquet_path"]]
-        cell = tbl.iloc[int(row["row_idx"])][row["image_col"]]
+        col_arr = self._cols_by_path[row["parquet_path"]][row["image_col"]]
+        cell = col_arr[int(row["row_idx"])].as_py()
         raw_bytes = cell["bytes"] if isinstance(cell, dict) else bytes(cell)
         with Image.open(BytesIO(raw_bytes)) as img:
             if getattr(img, "format", None) == "JPEG":
@@ -262,6 +266,7 @@ def evaluate_all_candidates(
     target_models: Optional[List[str]] = None,
     run_robustness_for: Optional[List[str]] = None,
     merge_existing: bool = False,
+    robustness_only: bool = False,
 ) -> Dict[str, Any]:
     t0 = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -310,6 +315,15 @@ def evaluate_all_candidates(
         "external_total": int(len(ext_df)),
         "models": {},
     }
+
+    comp_dir = V31_OUT_DIR / "comparisons"
+    comp_dir.mkdir(parents=True, exist_ok=True)
+    out_path = comp_dir / "v3_1_full_evaluation.json"
+
+    if robustness_only and out_path.exists():
+        with open(out_path, "r", encoding="utf-8") as ef:
+            results = json.load(ef)
+        registry = []
 
     for name, ckpt_path, fixed_t in registry:
         print(f"\n>>> Evaluating [{name}] ({ckpt_path})...", flush=True)
@@ -414,6 +428,17 @@ def evaluate_all_candidates(
             "external_benchmark": ext_metrics,
         }
 
+    if merge_existing and out_path.exists() and not robustness_only:
+        with open(out_path, "r", encoding="utf-8") as ef:
+            prev = json.load(ef)
+        merged_models = prev.get("models", {})
+        merged_models.update(results["models"])
+        results["models"] = merged_models
+        if "robustness" in prev:
+            prev_rob = prev["robustness"]
+            prev_rob.update(results.get("robustness", {}))
+            results["robustness"] = prev_rob
+
     # Optional 7-condition robustness check on specified models (internal 450 in-scope + external 400 subset)
     if run_robustness_for:
         rob_in_df = build_balanced_eval_df(
@@ -427,7 +452,7 @@ def evaluate_all_candidates(
         ]
         ext_rob_df = pd.concat(ext_rob_parts, ignore_index=True)
 
-        results["robustness"] = {}
+        results.setdefault("robustness", {})
         for mname in run_robustness_for:
             if mname not in results["models"]:
                 continue
@@ -443,19 +468,6 @@ def evaluate_all_candidates(
             }
 
     results["elapsed_seconds"] = round(time.time() - t0, 2)
-    comp_dir = V31_OUT_DIR / "comparisons"
-    comp_dir.mkdir(parents=True, exist_ok=True)
-    out_path = comp_dir / "v3_1_full_evaluation.json"
-    if merge_existing and out_path.exists():
-        with open(out_path, "r", encoding="utf-8") as ef:
-            prev = json.load(ef)
-        merged_models = prev.get("models", {})
-        merged_models.update(results["models"])
-        results["models"] = merged_models
-        if "robustness" in prev:
-            prev_rob = prev["robustness"]
-            prev_rob.update(results.get("robustness", {}))
-            results["robustness"] = prev_rob
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
     print(f"\nSaved full evaluation report in {results['elapsed_seconds']}s -> {out_path}", flush=True)
@@ -467,11 +479,13 @@ def main() -> None:
     parser.add_argument("--models", nargs="*", default=None)
     parser.add_argument("--robustness-models", nargs="*", default=None)
     parser.add_argument("--merge-existing", action="store_true")
+    parser.add_argument("--robustness-only", action="store_true")
     args = parser.parse_args()
     evaluate_all_candidates(
         target_models=args.models,
         run_robustness_for=args.robustness_models,
         merge_existing=args.merge_existing,
+        robustness_only=args.robustness_only,
     )
 
 
