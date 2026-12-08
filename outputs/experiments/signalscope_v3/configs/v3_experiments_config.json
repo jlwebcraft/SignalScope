@@ -1,0 +1,35 @@
+{
+  "candidate_version": "signalscope-v3-candidate",
+  "winning_experiment": "expB_imagenet_pretrained_288",
+  "architecture": "ConvNeXtTinyDetector",
+  "backbone": "convnext_tiny.in12k_ft_in1k",
+  "input_resolution": 288,
+  "micro_batch_size": 32,
+  "grad_accum_steps": 2,
+  "effective_batch_size": 64,
+  "optimizer": "AdamW",
+  "learning_rate": 3e-05,
+  "weight_decay": 0.01,
+  "scheduler": "CosineAnnealingLR(T_max=5, eta_min=1e-6)",
+  "precision": "AMP FP16",
+  "grad_clip_norm": 1.0,
+  "seed": 42,
+  "augmentations": [
+    "JPEGCompressionSim(p=0.30, quality=[65, 95])",
+    "RandomResizedCrop(288, scale=(0.78, 1.0))",
+    "RandomHorizontalFlip(p=0.50)",
+    "ColorJitter(brightness=0.10, contrast=0.10, saturation=0.10)",
+    "RandomApply(GaussianBlur(kernel=3, sigma=(0.1, 0.8)), p=0.15)"
+  ],
+  "calibration": {
+    "method": "Post-hoc Temperature Scaling (L-BFGS)",
+    "fitted_temperature": 1.61709,
+    "uncertainty_corridor": [0.40, 0.60],
+    "volatility_threshold": 0.60
+  },
+  "checkpoint": {
+    "path": "outputs/experiments/signalscope_v3/checkpoints/expB_imagenet_pretrained_288/best_model.pt",
+    "sha256": "cd658ad8a6d9d900c6f53413b6a7339257585b6eea173be12ced6608c2c443dc",
+    "bytes": 111358260
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "vram_total_gb": 6.442,
+  "smoke_test": {
+    "passed": true,
+    "steps": 10,
+    "mean_loss": 1.3063,
+    "roc_auc": 0.7181,
+    "reload_max_diff": 0.0
+  },
+  "dataloader_benchmark": {
+    "workers_0": {
+      "samples": 1600,
+      "seconds": 19.29,
+      "samples_per_sec": 82.9
+    },
+    "workers_2": {
+      "samples": 1600,
+      "seconds": 26.18,
+      "samples_per_sec": 61.1
+    },
+    "workers_4": {
+      "samples": 1600,
+      "seconds": 40.15,
+      "samples_per_sec": 39.9
+    }
+  },
+  "vram_resolution_benchmark": [
+    {
+      "resolution": 224,
+      "batch_size": 16,
+      "status": "OK",
+      "peak_allocated_mb": 1360.8,
+      "peak_reserved_mb": 1496.0,
+      "gpu_samples_per_sec": 121.1,
+      "est_min_per_25k_samples": 3.44
+    },
+    {
+      "resolution": 224,
+      "batch_size": 32,
+      "status": "OK",
+      "peak_allocated_mb": 2314.9,
+      "peak_reserved_mb": 2510.0,
+      "gpu_samples_per_sec": 140.7,
+      "est_min_per_25k_samples": 2.96
+    },
+    {
+      "resolution": 224,
+      "batch_size": 48,
+      "status": "OK",
+      "peak_allocated_mb": 3313.4,
+      "peak_reserved_mb": 3494.0,
+      "gpu_samples_per_sec": 149.3,
+      "est_min_per_25k_samples": 2.79
+    },
+    {
+      "resolution": 224,
+      "batch_size": 64,
+      "status": "OK",
+      "peak_allocated_mb": 4243.0,
+      "peak_reserved_mb": 4500.0,
+      "gpu_samples_per_sec": 151.9,
+      "est_min_per_25k_samples": 2.74
+    },
+    {
+      "resolution": 288,
+      "batch_size": 16,
+      "status": "OK",
+      "peak_allocated_mb": 2002.7,
+      "peak_reserved_mb": 2148.0,
+      "gpu_samples_per_sec": 83.1,
+      "est_min_per_25k_samples": 5.01
+    },
+    {
+      "resolution": 288,
+      "batch_size": 24,
+      "status": "OK",
+      "peak_allocated_mb": 2791.8,
+      "peak_reserved_mb": 2978.0,
+      "gpu_samples_per_sec": 88.2,
+      "est_min_per_25k_samples": 4.72
+    },
+    {
+      "resolution": 288,
+      "batch_size": 32,
+      "status": "OK",
+      "peak_allocated_mb": 3585.2,
+      "peak_reserved_mb": 3844.0,
+      "gpu_samples_per_sec": 90.6,
+      "est_min_per_25k_samples": 4.6
+    },
+    {
+      "resolution": 288,
+      "batch_size": 48,
+      "status": "OK",
+      "peak_allocated_mb": 5180.2,
+      "peak_reserved_mb": 5446.0,
+      "gpu_samples_per_sec": 94.2,
+      "est_min_per_25k_samples": 4.42
+    },
+    {
+      "resolution": 320,
+      "batch_size": 16,
+      "status": "OK",
+      "peak_allocated_mb": 2363.9,
+      "peak_reserved_mb": 2526.0,
+      "gpu_samples_per_sec": 69.9,
+      "est_min_per_25k_samples": 5.96
+    },
+    {
+      "resolution": 320,
+      "batch_size": 24,
+      "status": "OK",
+      "peak_allocated_mb": 3339.0,
+      "peak_reserved_mb": 3654.0,
+      "gpu_samples_per_sec": 73.2,
+      "est_min_per_25k_samples": 5.69
+    },
+    {
+      "resolution": 320,
+      "batch_size": 32,
+      "status": "OK",
+      "peak_allocated_mb": 4337.3,
+      "peak_reserved_mb": 4552.0,
+      "gpu_samples_per_sec": 75.3,
+      "est_min_per_25k_samples": 5.54
+    },
+    {
+      "resolution": 384,
+      "batch_size": 8,
+      "status": "OK",
+      "peak_allocated_mb": 1836.9,
+      "peak_reserved_mb": 1978.0,
+      "gpu_samples_per_sec": 46.1,
+      "est_min_per_25k_samples": 9.04
+    },
+    {
+      "resolution": 384,
+      "batch_size": 16,
+      "status": "OK",
+      "peak_allocated_mb": 3254.2,
+      "peak_reserved_mb": 3428.0,
+      "gpu_samples_per_sec": 50.6,
+      "est_min_per_25k_samples": 8.24
+    },
+    {
+      "resolution": 384,
+      "batch_size": 24,
+      "status": "OK",
+      "peak_allocated_mb": 4647.4,
+      "peak_reserved_mb": 4930.0,
+      "gpu_samples_per_sec": 52.5,
+      "est_min_per_25k_samples": 7.93
+    }
+  ]
+}

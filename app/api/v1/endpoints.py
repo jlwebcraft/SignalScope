@@ -74,6 +74,7 @@ async def get_system_info():
             "device": inference_engine.device,
             "has_trained_weights": inference_engine.has_trained_weights,
             "calibration_temperature": version_info["calibration_temperature"],
+            "input_resolution": getattr(inference_engine, "input_size", 224),
         },
         "modalities": ["rgb_spatial", "frequency_fft", "metadata_provenance", "authenticity_stability"],
         "supported_formats": ["JPEG", "PNG", "WEBP", "BMP"],

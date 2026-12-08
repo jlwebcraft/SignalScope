@@ -31,6 +31,30 @@ def pil_to_base64_data_uri(img: Image.Image, format: str = "PNG") -> str:
     return f"data:image/{format.lower()};base64,{img_str}"
 
 
+def resolve_input_size(
+    ckpt: Any = None,
+    spec: Optional[Dict[str, Any]] = None,
+    explicit_input_size: Optional[int] = None,
+) -> int:
+    """Resolves model spatial input size from explicit override, checkpoint metadata, or registry spec."""
+    if explicit_input_size is not None and int(explicit_input_size) > 0:
+        return int(explicit_input_size)
+
+    raw_res = None
+    if isinstance(ckpt, dict) and ckpt.get("input_resolution") is not None:
+        raw_res = ckpt["input_resolution"]
+    elif isinstance(spec, dict) and spec.get("input_resolution") is not None:
+        raw_res = spec["input_resolution"]
+
+    if isinstance(raw_res, int) and raw_res > 0:
+        return int(raw_res)
+    if isinstance(raw_res, (list, tuple)) and len(raw_res) > 0:
+        last_dim = int(raw_res[-1])
+        if last_dim > 0:
+            return last_dim
+    return 224
+
+
 class SignalScopeInferenceEngine:
     """Orchestrates image authenticity inference and multimodal evidence fusion."""
 
@@ -43,6 +67,8 @@ class SignalScopeInferenceEngine:
         operating_threshold: float = 0.50,
         uncertainty_band: float = 0.10,
         model_version: Optional[str] = None,
+        scaler_path: Optional[str] = None,
+        input_size: Optional[int] = None,
     ) -> None:
         """Initializes the inference engine.
 
@@ -58,8 +84,11 @@ class SignalScopeInferenceEngine:
         from app.inference.artifacts import ModelArtifactManager
 
         self.config_path = config_path
+        self._explicit_scaler_path = scaler_path
+        self._explicit_input_size = input_size
         self.artifact_manager = ModelArtifactManager(
             checkpoint_path=checkpoint_path,
+            scaler_path=scaler_path,
             model_version=model_version,
         )
         self.model_version = self.artifact_manager.model_version
@@ -79,6 +108,7 @@ class SignalScopeInferenceEngine:
 
         self.operating_threshold = operating_threshold
         self.uncertainty_band = uncertainty_band
+        self.input_size = resolve_input_size(None, self.artifact_manager.spec, input_size)
         self.model = None
         self._is_ready = False
         self.has_trained_weights = False
@@ -115,21 +145,46 @@ class SignalScopeInferenceEngine:
                 model.load_state_dict(state_dict)
                 model.eval()
                 self.model = model
-                self.transform = get_default_transforms(image_size=224, is_training=False)
+                self.input_size = resolve_input_size(
+                    ckpt,
+                    self.artifact_manager.spec,
+                    self._explicit_input_size,
+                )
+                self.transform = get_default_transforms(image_size=self.input_size, is_training=False)
                 self.has_trained_weights = True
                 self.model_name = ckpt.get("model_name", "convnext_tiny.in12k_ft_in1k") if isinstance(ckpt, dict) else "convnext_tiny"
 
-                # Check for companion temperature scaler
-                resolved_scaler = self.artifact_manager.resolve_scaler()
-                if resolved_scaler and resolved_scaler.exists():
-                    try:
+                # Resolve temperature scaler cleanly without cross-version leakage
+                if self._explicit_scaler_path:
+                    resolved_scaler = Path(self._explicit_scaler_path)
+                    if resolved_scaler.exists():
                         self.scaler.load(resolved_scaler)
-                        logger.info(f"Loaded temperature scaler (T={self.scaler.temperature:.4f}) from {resolved_scaler}")
-                    except Exception as s_err:
-                        logger.warning(f"Could not load temperature scaler from {resolved_scaler}: {s_err}")
+                        logger.info(f"Loaded explicit temperature scaler (T={self.scaler.temperature:.4f}) from {resolved_scaler}")
+                elif self.artifact_manager.is_custom_local_path:
+                    companion_scaler = resolved_ckpt.parent / "temperature_scaler.json"
+                    if isinstance(ckpt, dict) and ckpt.get("calibration_temperature") is not None:
+                        import math
+                        cal_t = float(ckpt["calibration_temperature"])
+                        with torch.no_grad():
+                            self.scaler.log_temperature.fill_(math.log(max(1e-4, cal_t)))
+                        logger.info(f"Loaded checkpoint calibration temperature T={self.scaler.temperature:.4f}")
+                    elif companion_scaler.exists():
+                        self.scaler.load(companion_scaler)
+                        logger.info(f"Loaded companion temperature scaler (T={self.scaler.temperature:.4f}) from {companion_scaler}")
+                else:
+                    resolved_scaler = self.artifact_manager.resolve_scaler()
+                    if resolved_scaler and resolved_scaler.exists():
+                        try:
+                            self.scaler.load(resolved_scaler)
+                            logger.info(f"Loaded temperature scaler (T={self.scaler.temperature:.4f}) from {resolved_scaler}")
+                        except Exception as s_err:
+                            logger.warning(f"Could not load temperature scaler from {resolved_scaler}: {s_err}")
 
                 self._is_ready = True
-                logger.info(f"Loaded trained checkpoint from {resolved_ckpt} ({self.model_name}) onto {self.device}")
+                logger.info(
+                    f"Loaded trained checkpoint from {resolved_ckpt} "
+                    f"({self.model_name}, input_size={self.input_size}x{self.input_size}) onto {self.device}"
+                )
             except Exception as exc:
                 logger.error(f"Failed to load checkpoint {resolved_ckpt}: {exc}")
                 self.has_trained_weights = False
@@ -205,7 +260,9 @@ class SignalScopeInferenceEngine:
         if self.model is not None and self.has_trained_weights:
             from model.explainability.gradcam import compute_spatial_attribution
             try:
-                _, overlay_pil, concentration = compute_spatial_attribution(self.model, image, self.device)
+                _, overlay_pil, concentration = compute_spatial_attribution(
+                    self.model, image, self.device, image_size=self.input_size
+                )
                 heatmap_available = True
                 heatmap_b64 = pil_to_base64_data_uri(overlay_pil)
             except Exception as exc:
