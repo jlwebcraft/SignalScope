@@ -1,0 +1,256 @@
+{
+  "total_independent_images": 3676,
+  "zero_sha256_overlap_verified": true,
+  "zero_dhash_le4_overlap_verified": true,
+  "exact_sha256_overlaps_excluded": {
+    "rapidata_coherence": 2000
+  },
+  "near_dup_dhash_overlaps_excluded": {
+    "coco_val2017->hemg(d=3)": 6,
+    "coco_val2017->hemg(d=2)": 1,
+    "coco_val2017->hemg(d=4)": 7,
+    "coco_val2017->ext_train(d=4)": 2,
+    "coco_val2017->dev_benchmark(d=0)": 2,
+    "coco_val2017->dev_benchmark(d=4)": 1,
+    "coco_val2017->dev_benchmark(d=3)": 1,
+    "rijksmuseum_test->hemg(d=3)": 1,
+    "rijksmuseum_test->hemg(d=4)": 1,
+    "infovqa_test->dev_benchmark(d=1)": 1,
+    "infovqa_test->hemg(d=4)": 1,
+    "chartqapro_test->hemg(d=4)": 3,
+    "chartqapro_test->hemg(d=3)": 6,
+    "chartqapro_test->hemg(d=1)": 2,
+    "chartqapro_test->hemg(d=2)": 6,
+    "chartqapro_test->dev_benchmark(d=3)": 1,
+    "screenspot_test->dev_benchmark(d=2)": 2,
+    "screenspot_test->hemg(d=2)": 3,
+    "screenspot_test->ext_train(d=2)": 7,
+    "screenspot_test->hemg(d=3)": 9,
+    "screenspot_test->ext_train(d=4)": 2,
+    "screenspot_test->ext_train(d=0)": 1,
+    "screenspot_test->ext_train(d=3)": 5,
+    "screenspot_test->ext_train(d=1)": 3,
+    "screenspot_test->hemg(d=4)": 6,
+    "screenspot_test->dev_benchmark(d=4)": 3,
+    "rapidata_57models->dev_benchmark(d=4)": 3,
+    "rapidata_57models->hemg(d=4)": 1,
+    "qwen_image_2512->hemg(d=4)": 3,
+    "qwen_image_2512->hemg(d=3)": 2,
+    "qwen_image_2512->hemg(d=2)": 1,
+    "sana_sprint_1_6b->hemg(d=4)": 7,
+    "sana_sprint_1_6b->hemg(d=3)": 7,
+    "sana_sprint_1_6b->ext_train(d=4)": 1,
+    "sana_sprint_1_6b->hemg(d=2)": 2,
+    "sana_sprint_1_6b->dev_benchmark(d=2)": 1,
+    "flux2_klein_4b->hemg(d=3)": 6,
+    "flux2_klein_4b->hemg(d=2)": 1,
+    "flux2_klein_4b->dev_benchmark(d=2)": 1,
+    "flux2_klein_4b->dev_benchmark(d=4)": 1,
+    "flux2_klein_4b->hemg(d=4)": 2
+  },
+  "internal_eval_dups_skipped": 1211,
+  "decode_errors": 0,
+  "by_category": {
+    "authentic_photo": {
+      "total": 1200,
+      "real": 1200,
+      "fake": 0
+    },
+    "charts_and_diagrams": {
+      "total": 600,
+      "real": 600,
+      "fake": 0
+    },
+    "infographics_and_diagrams": {
+      "total": 498,
+      "real": 498,
+      "fake": 0
+    },
+    "paintings_and_art": {
+      "total": 396,
+      "real": 396,
+      "fake": 0
+    },
+    "ui_screenshots": {
+      "total": 205,
+      "real": 205,
+      "fake": 0
+    },
+    "unseen_modern_ai": {
+      "total": 777,
+      "real": 0,
+      "fake": 777
+    }
+  },
+  "by_source": {
+    "chartqapro_test": {
+      "total": 600,
+      "real": 600,
+      "fake": 0
+    },
+    "coco_val2017": {
+      "total": 1200,
+      "real": 1200,
+      "fake": 0
+    },
+    "flux2_klein_4b": {
+      "total": 239,
+      "real": 0,
+      "fake": 239
+    },
+    "infovqa_test": {
+      "total": 498,
+      "real": 498,
+      "fake": 0
+    },
+    "qwen_image_2512": {
+      "total": 244,
+      "real": 0,
+      "fake": 244
+    },
+    "rapidata_57models": {
+      "total": 62,
+      "real": 0,
+      "fake": 62
+    },
+    "rijksmuseum_test": {
+      "total": 396,
+      "real": 396,
+      "fake": 0
+    },
+    "sana_sprint_1_6b": {
+      "total": 232,
+      "real": 0,
+      "fake": 232
+    },
+    "screenspot_test": {
+      "total": 205,
+      "real": 205,
+      "fake": 0
+    }
+  },
+  "by_format": {
+    "label=0|JPEG": 2694,
+    "label=0|PNG": 205,
+    "label=1|JPEG": 7,
+    "label=1|PNG": 719,
+    "label=1|WEBP": 51
+  },
+  "generator_families": {
+    "Qwen-Image-2512": 244,
+    "FLUX.2-klein-4B": 239,
+    "Sana-Sprint-1.6B": 232,
+    "Grok Image Imagine 2.0 (Medium)": 4,
+    "nano-banana-2": 1,
+    "Seedream 5.0 Pro": 1,
+    "FLUX.2 max": 1,
+    "ERNIE Image": 1,
+    "nano-banana-pro": 1,
+    "Stable Diffusion 3.5 Large": 1,
+    "Grok Imagine Image (quality)": 1,
+    "Qwen-Image 2.0 Pro": 1,
+    "Seedream 5.0 Lite": 1,
+    "FLUX.2 dev": 1,
+    "Wan 2.7 Pro": 1,
+    "Ideogram 4.0 Quality": 1,
+    "Reve 2.1": 1,
+    "Pruna-P-Ideogram (Very Low)": 1,
+    "Imagen 4": 1,
+    "Imagen 4 Ultra": 1,
+    "Imagen 3": 1,
+    "Imagen 4 Fast": 1,
+    "Qwen-Image-3.0": 1,
+    "Grok Imagine Image 2.0": 1,
+    "GPT Image 2.5 (Flare)": 1,
+    "GPT Image 2.5 (Sunburst)": 1,
+    "HiDream-O1-Image-2": 1,
+    "FLUX 3 Image": 1,
+    "Nano Banana 2.1 (High Thinking)": 1,
+    "Qwen-Image 2.1": 1,
+    "Nano Banana": 1,
+    "Ideogram 4.6 Quality": 1,
+    "FLUX.2 pro": 1,
+    "Recraft V4.1 Utility Pro": 1,
+    "HiDream O1": 1,
+    "FLUX.2 klein 9B": 1,
+    "Qwen-Image": 1,
+    "MAI-Image 2.5": 1,
+    "FLUX.2 flex": 1,
+    "GPT Image 1.5 (High)": 1,
+    "Seedream 4.5": 1,
+    "Grok Imagine Image": 1,
+    "Pruna P-Image": 1,
+    "GPT Image 2.0": 1,
+    "HunyuanImage 3.0": 1,
+    "Luma UNI 1.1 Max": 1,
+    "Pruna-P-Ideogram (Low)": 1,
+    "Pruna-P-Ideogram (High)": 1,
+    "Muse Image": 1,
+    "FIBO 2.0": 1,
+    "GPT Image 2.6 (Flare)": 1,
+    "Kling Image 4.0": 1,
+    "Ideogram 4.5 Quality": 1,
+    "SenseNova U1.5 Lite": 1,
+    "GPT Image 2.6 (Sunburst)": 1,
+    "FLUX.3 klein": 1,
+    "Seedream 5.5": 1,
+    "nano-banana-2.1": 1,
+    "Grok Image Imagine 2.0 (Thinking)": 1,
+    "FLUX.1 Krea [dev]": 1,
+    "FLUX 3.1 Image": 1,
+    "MAI-Image-2.7": 1
+  },
+  "downloads": [
+    {
+      "repo": "detection-datasets/coco",
+      "file": "data/val-00000-of-00002-c4f2e391ee4aba11.parquet",
+      "elapsed_sec": 0.84
+    },
+    {
+      "repo": "thers2m/rijksmuseum_painting_dataset",
+      "file": "data/test-00000-of-00001.parquet",
+      "elapsed_sec": 0.33
+    },
+    {
+      "repo": "vidore/infovqa_test_subsampled_beir",
+      "file": "corpus/test-00000-of-00001.parquet",
+      "elapsed_sec": 0.24
+    },
+    {
+      "repo": "ahmed-masry/ChartQAPro",
+      "file": "data/test-00000-of-00001.parquet",
+      "elapsed_sec": 0.28
+    },
+    {
+      "repo": "bevaya/ScreenSpot",
+      "file": "data/test-00000-of-00003.parquet",
+      "elapsed_sec": 0.34
+    },
+    {
+      "repo": "Rapidata/text-to-image-human-feedback-benchmark",
+      "file": "data/train-00000.parquet",
+      "elapsed_sec": 0.27
+    },
+    {
+      "repo": "Thermostatic/frontier-synthetic-images-2026",
+      "file": "data/train-recent-Qwen-Qwen-Image-2512.parquet",
+      "elapsed_sec": 0.3
+    },
+    {
+      "repo": "Thermostatic/frontier-synthetic-images-2026",
+      "file": "data/train-recent-Efficient-Large-Model-Sana_Sprint_1.6B_1024px_diffusers.parquet",
+      "elapsed_sec": 97.51
+    },
+    {
+      "repo": "Thermostatic/frontier-synthetic-images-2026",
+      "file": "data/train-recent-black-forest-labs-FLUX.2-klein-4B.parquet",
+      "elapsed_sec": 95.39
+    },
+    {
+      "repo": "Rapidata/Flux_SD3_MJ_Dalle_Human_Coherence_Dataset",
+      "file": "data/train_0001-00000-of-00001.parquet",
+      "elapsed_sec": 119.5
+    }
+  ],
+  "elapsed_seconds": 501.98
+}
