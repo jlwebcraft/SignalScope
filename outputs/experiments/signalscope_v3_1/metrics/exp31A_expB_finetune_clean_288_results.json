@@ -1,0 +1,742 @@
+{
+  "experiment_name": "exp31A_expB_finetune_clean_288",
+  "timestamp_utc": "2026-12-08T06:00:42.594053+00:00",
+  "init_mode": "expB",
+  "init_description": "Warm-start from v3 expB (cd658ad8a6d9)",
+  "aug_profile": "standard",
+  "loss_mode": "bce",
+  "label_smoothing": 0.0,
+  "weight_mode": "uniform",
+  "seed": 42,
+  "image_size": 288,
+  "micro_batch_size": 32,
+  "grad_accum_steps": 2,
+  "effective_batch_size": 64,
+  "learning_rate": 1.5e-05,
+  "max_epochs": 4,
+  "best_epoch": 2,
+  "best_selection_score": 0.9644,
+  "total_duration_sec": 1586.75,
+  "best_checkpoint_path": "C:\\Programming\\SignalScope\\outputs\\experiments\\signalscope_v3_1\\checkpoints\\exp31A_expB_finetune_clean_288\\best_model.pt",
+  "best_checkpoint_sha256": "768f2d20ac5a933f685c52b4668df18bee600f7e5d2760580b65eb5dcbbdbe5b",
+  "best_checkpoint_bytes": 111358260,
+  "excluded_cohorts": [
+    "composite_faces_600x600"
+  ],
+  "effective_samples_per_epoch": {
+    "cifake_32x32": {
+      "real": 3600,
+      "fake": 3600
+    },
+    "faces_256x256": {
+      "real": 3200,
+      "fake": 3200
+    },
+    "web/general_photos_and_editorial": {
+      "real": 800,
+      "fake": 800
+    },
+    "web/landscapes_and_architecture": {
+      "real": 200,
+      "fake": 200
+    },
+    "web/paintings_and_illustration": {
+      "real": 300,
+      "fake": 300
+    },
+    "web/graphics_and_pngs": {
+      "real": 300,
+      "fake": 300
+    },
+    "web_art_photos_hires_total": {
+      "real": 1600,
+      "fake": 1600
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 1.295e-05,
+      "train_samples": 16800,
+      "train_loss": 0.0724,
+      "val_loss": 0.0978,
+      "selection_score": 0.9627,
+      "val_overall": {
+        "operating_threshold": 0.5,
+        "roc_auc": 0.9936,
+        "macro_f1": 0.9682,
+        "accuracy": 0.9682,
+        "precision": 0.9678,
+        "recall": 0.9687,
+        "fpr": 0.0324,
+        "specificity": 0.9676,
+        "confusion_matrix": {
+          "tn": 2001,
+          "fp": 67,
+          "fn": 65,
+          "tp": 2012,
+          "matrix": [
+            [
+              2001,
+              67
+            ],
+            [
+              65,
+              2012
+            ]
+          ]
+        },
+        "sample_count": {
+          "total": 4145,
+          "real": 2068,
+          "synthetic": 2077
+        },
+        "pr_auc": 0.9923,
+        "loss": 0.0978,
+        "brier_score": 0.0249,
+        "ece": 0.0115,
+        "mce": 0.269,
+        "optimal_threshold": {
+          "threshold": 0.6045,
+          "youden_j": 0.9378,
+          "accuracy": 0.9689,
+          "macro_f1": 0.9689,
+          "fpr": 0.0266,
+          "specificity": 0.9734
+        }
+      },
+      "val_cohort_balanced": {
+        "num_cohorts": 3,
+        "macro_roc_auc": 0.9713,
+        "macro_f1": 0.9368,
+        "mean_fpr": 0.0863,
+        "mean_specificity": 0.9137
+      },
+      "val_per_cohort": {
+        "cifake_32x32": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9962,
+          "macro_f1": 0.968,
+          "accuracy": 0.968,
+          "precision": 0.9579,
+          "recall": 0.979,
+          "fpr": 0.043,
+          "specificity": 0.957,
+          "confusion_matrix": {
+            "tn": 957,
+            "fp": 43,
+            "fn": 21,
+            "tp": 979,
+            "matrix": [
+              [
+                957,
+                43
+              ],
+              [
+                21,
+                979
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 2000,
+            "real": 1000,
+            "synthetic": 1000
+          },
+          "pr_auc": 0.9963,
+          "brier_score": 0.0236,
+          "ece": 0.0097
+        },
+        "faces_256x256": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9979,
+          "macro_f1": 0.9755,
+          "accuracy": 0.9755,
+          "precision": 0.9897,
+          "recall": 0.961,
+          "fpr": 0.01,
+          "specificity": 0.99,
+          "confusion_matrix": {
+            "tn": 990,
+            "fp": 10,
+            "fn": 39,
+            "tp": 961,
+            "matrix": [
+              [
+                990,
+                10
+              ],
+              [
+                39,
+                961
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 2000,
+            "real": 1000,
+            "synthetic": 1000
+          },
+          "pr_auc": 0.998,
+          "brier_score": 0.0194,
+          "ece": 0.0145
+        },
+        "web_art_photos_hires": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9199,
+          "macro_f1": 0.8669,
+          "accuracy": 0.869,
+          "precision": 0.8372,
+          "recall": 0.9351,
+          "fpr": 0.2059,
+          "specificity": 0.7941,
+          "confusion_matrix": {
+            "tn": 54,
+            "fp": 14,
+            "fn": 5,
+            "tp": 72,
+            "matrix": [
+              [
+                54,
+                14
+              ],
+              [
+                5,
+                72
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 145,
+            "real": 68,
+            "synthetic": 77
+          },
+          "pr_auc": 0.909,
+          "brier_score": 0.1176,
+          "ece": 0.1143
+        }
+      },
+      "epoch_duration_sec": 398.22,
+      "peak_vram_reserved_mb": 3952.0,
+      "gpu_stats": {
+        "gpu_util_pct": 0.0,
+        "vram_used_mb": 4069.0,
+        "vram_total_mb": 6144.0,
+        "gpu_temp_c": 60.0
+      }
+    },
+    {
+      "epoch": 2,
+      "lr": 8e-06,
+      "train_samples": 16800,
+      "train_loss": 0.065,
+      "val_loss": 0.1018,
+      "selection_score": 0.9644,
+      "val_overall": {
+        "operating_threshold": 0.5,
+        "roc_auc": 0.9943,
+        "macro_f1": 0.9715,
+        "accuracy": 0.9715,
+        "precision": 0.9823,
+        "recall": 0.9605,
+        "fpr": 0.0174,
+        "specificity": 0.9826,
+        "confusion_matrix": {
+          "tn": 2032,
+          "fp": 36,
+          "fn": 82,
+          "tp": 1995,
+          "matrix": [
+            [
+              2032,
+              36
+            ],
+            [
+              82,
+              1995
+            ]
+          ]
+        },
+        "sample_count": {
+          "total": 4145,
+          "real": 2068,
+          "synthetic": 2077
+        },
+        "pr_auc": 0.9932,
+        "loss": 0.1018,
+        "brier_score": 0.0229,
+        "ece": 0.013,
+        "mce": 0.3299,
+        "optimal_threshold": {
+          "threshold": 0.3914,
+          "youden_j": 0.9455,
+          "accuracy": 0.9727,
+          "macro_f1": 0.9727,
+          "fpr": 0.0213,
+          "specificity": 0.9787
+        }
+      },
+      "val_cohort_balanced": {
+        "num_cohorts": 3,
+        "macro_roc_auc": 0.9711,
+        "macro_f1": 0.9415,
+        "mean_fpr": 0.0668,
+        "mean_specificity": 0.9332
+      },
+      "val_per_cohort": {
+        "cifake_32x32": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9973,
+          "macro_f1": 0.9765,
+          "accuracy": 0.9765,
+          "precision": 0.9818,
+          "recall": 0.971,
+          "fpr": 0.018,
+          "specificity": 0.982,
+          "confusion_matrix": {
+            "tn": 982,
+            "fp": 18,
+            "fn": 29,
+            "tp": 971,
+            "matrix": [
+              [
+                982,
+                18
+              ],
+              [
+                29,
+                971
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 2000,
+            "real": 1000,
+            "synthetic": 1000
+          },
+          "pr_auc": 0.9975,
+          "brier_score": 0.0184,
+          "ece": 0.0102
+        },
+        "faces_256x256": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9977,
+          "macro_f1": 0.9735,
+          "accuracy": 0.9735,
+          "precision": 0.9937,
+          "recall": 0.953,
+          "fpr": 0.006,
+          "specificity": 0.994,
+          "confusion_matrix": {
+            "tn": 994,
+            "fp": 6,
+            "fn": 47,
+            "tp": 953,
+            "matrix": [
+              [
+                994,
+                6
+              ],
+              [
+                47,
+                953
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 2000,
+            "real": 1000,
+            "synthetic": 1000
+          },
+          "pr_auc": 0.997,
+          "brier_score": 0.0209,
+          "ece": 0.0168
+        },
+        "web_art_photos_hires": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9184,
+          "macro_f1": 0.8745,
+          "accuracy": 0.8759,
+          "precision": 0.8554,
+          "recall": 0.9221,
+          "fpr": 0.1765,
+          "specificity": 0.8235,
+          "confusion_matrix": {
+            "tn": 56,
+            "fp": 12,
+            "fn": 6,
+            "tp": 71,
+            "matrix": [
+              [
+                56,
+                12
+              ],
+              [
+                6,
+                71
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 145,
+            "real": 68,
+            "synthetic": 77
+          },
+          "pr_auc": 0.9216,
+          "brier_score": 0.1137,
+          "ece": 0.1149
+        }
+      },
+      "epoch_duration_sec": 392.02,
+      "peak_vram_reserved_mb": 4440.0,
+      "gpu_stats": {
+        "gpu_util_pct": 54.0,
+        "vram_used_mb": 4557.0,
+        "vram_total_mb": 6144.0,
+        "gpu_temp_c": 61.0
+      }
+    },
+    {
+      "epoch": 3,
+      "lr": 3.05e-06,
+      "train_samples": 16800,
+      "train_loss": 0.0544,
+      "val_loss": 0.091,
+      "selection_score": 0.9611,
+      "val_overall": {
+        "operating_threshold": 0.5,
+        "roc_auc": 0.995,
+        "macro_f1": 0.9742,
+        "accuracy": 0.9742,
+        "precision": 0.9677,
+        "recall": 0.9812,
+        "fpr": 0.0329,
+        "specificity": 0.9671,
+        "confusion_matrix": {
+          "tn": 2000,
+          "fp": 68,
+          "fn": 39,
+          "tp": 2038,
+          "matrix": [
+            [
+              2000,
+              68
+            ],
+            [
+              39,
+              2038
+            ]
+          ]
+        },
+        "sample_count": {
+          "total": 4145,
+          "real": 2068,
+          "synthetic": 2077
+        },
+        "pr_auc": 0.9936,
+        "loss": 0.091,
+        "brier_score": 0.0205,
+        "ece": 0.0151,
+        "mce": 0.3897,
+        "optimal_threshold": {
+          "threshold": 0.7144,
+          "youden_j": 0.9537,
+          "accuracy": 0.9768,
+          "macro_f1": 0.9768,
+          "fpr": 0.0227,
+          "specificity": 0.9773
+        }
+      },
+      "val_cohort_balanced": {
+        "num_cohorts": 3,
+        "macro_roc_auc": 0.9711,
+        "macro_f1": 0.9342,
+        "mean_fpr": 0.1003,
+        "mean_specificity": 0.8997
+      },
+      "val_per_cohort": {
+        "cifake_32x32": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9982,
+          "macro_f1": 0.977,
+          "accuracy": 0.977,
+          "precision": 0.9686,
+          "recall": 0.986,
+          "fpr": 0.032,
+          "specificity": 0.968,
+          "confusion_matrix": {
+            "tn": 968,
+            "fp": 32,
+            "fn": 14,
+            "tp": 986,
+            "matrix": [
+              [
+                968,
+                32
+              ],
+              [
+                14,
+                986
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 2000,
+            "real": 1000,
+            "synthetic": 1000
+          },
+          "pr_auc": 0.9983,
+          "brier_score": 0.0169,
+          "ece": 0.0136
+        },
+        "faces_256x256": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9975,
+          "macro_f1": 0.9805,
+          "accuracy": 0.9805,
+          "precision": 0.981,
+          "recall": 0.98,
+          "fpr": 0.019,
+          "specificity": 0.981,
+          "confusion_matrix": {
+            "tn": 981,
+            "fp": 19,
+            "fn": 20,
+            "tp": 980,
+            "matrix": [
+              [
+                981,
+                19
+              ],
+              [
+                20,
+                980
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 2000,
+            "real": 1000,
+            "synthetic": 1000
+          },
+          "pr_auc": 0.9971,
+          "brier_score": 0.016,
+          "ece": 0.0143
+        },
+        "web_art_photos_hires": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9175,
+          "macro_f1": 0.845,
+          "accuracy": 0.8483,
+          "precision": 0.809,
+          "recall": 0.9351,
+          "fpr": 0.25,
+          "specificity": 0.75,
+          "confusion_matrix": {
+            "tn": 51,
+            "fp": 17,
+            "fn": 5,
+            "tp": 72,
+            "matrix": [
+              [
+                51,
+                17
+              ],
+              [
+                5,
+                72
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 145,
+            "real": 68,
+            "synthetic": 77
+          },
+          "pr_auc": 0.9068,
+          "brier_score": 0.1309,
+          "ece": 0.1346
+        }
+      },
+      "epoch_duration_sec": 395.45,
+      "peak_vram_reserved_mb": 4440.0,
+      "gpu_stats": {
+        "gpu_util_pct": 0.0,
+        "vram_used_mb": 4557.0,
+        "vram_total_mb": 6144.0,
+        "gpu_temp_c": 61.0
+      }
+    },
+    {
+      "epoch": 4,
+      "lr": 1e-06,
+      "train_samples": 16800,
+      "train_loss": 0.0468,
+      "val_loss": 0.0828,
+      "selection_score": 0.964,
+      "val_overall": {
+        "operating_threshold": 0.5,
+        "roc_auc": 0.9957,
+        "macro_f1": 0.9756,
+        "accuracy": 0.9756,
+        "precision": 0.981,
+        "recall": 0.9701,
+        "fpr": 0.0189,
+        "specificity": 0.9811,
+        "confusion_matrix": {
+          "tn": 2029,
+          "fp": 39,
+          "fn": 62,
+          "tp": 2015,
+          "matrix": [
+            [
+              2029,
+              39
+            ],
+            [
+              62,
+              2015
+            ]
+          ]
+        },
+        "sample_count": {
+          "total": 4145,
+          "real": 2068,
+          "synthetic": 2077
+        },
+        "pr_auc": 0.9947,
+        "loss": 0.0828,
+        "brier_score": 0.0183,
+        "ece": 0.0132,
+        "mce": 0.3849,
+        "optimal_threshold": {
+          "threshold": 0.3491,
+          "youden_j": 0.9566,
+          "accuracy": 0.9783,
+          "macro_f1": 0.9783,
+          "fpr": 0.0213,
+          "specificity": 0.9787
+        }
+      },
+      "val_cohort_balanced": {
+        "num_cohorts": 3,
+        "macro_roc_auc": 0.9703,
+        "macro_f1": 0.9445,
+        "mean_fpr": 0.0633,
+        "mean_specificity": 0.9367
+      },
+      "val_per_cohort": {
+        "cifake_32x32": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9986,
+          "macro_f1": 0.9825,
+          "accuracy": 0.9825,
+          "precision": 0.9801,
+          "recall": 0.985,
+          "fpr": 0.02,
+          "specificity": 0.98,
+          "confusion_matrix": {
+            "tn": 980,
+            "fp": 20,
+            "fn": 15,
+            "tp": 985,
+            "matrix": [
+              [
+                980,
+                20
+              ],
+              [
+                15,
+                985
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 2000,
+            "real": 1000,
+            "synthetic": 1000
+          },
+          "pr_auc": 0.9987,
+          "brier_score": 0.0135,
+          "ece": 0.0082
+        },
+        "faces_256x256": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9979,
+          "macro_f1": 0.976,
+          "accuracy": 0.976,
+          "precision": 0.9917,
+          "recall": 0.96,
+          "fpr": 0.008,
+          "specificity": 0.992,
+          "confusion_matrix": {
+            "tn": 992,
+            "fp": 8,
+            "fn": 40,
+            "tp": 960,
+            "matrix": [
+              [
+                992,
+                8
+              ],
+              [
+                40,
+                960
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 2000,
+            "real": 1000,
+            "synthetic": 1000
+          },
+          "pr_auc": 0.9974,
+          "brier_score": 0.0171,
+          "ece": 0.0157
+        },
+        "web_art_photos_hires": {
+          "operating_threshold": 0.5,
+          "roc_auc": 0.9144,
+          "macro_f1": 0.8749,
+          "accuracy": 0.8759,
+          "precision": 0.8642,
+          "recall": 0.9091,
+          "fpr": 0.1618,
+          "specificity": 0.8382,
+          "confusion_matrix": {
+            "tn": 57,
+            "fp": 11,
+            "fn": 7,
+            "tp": 70,
+            "matrix": [
+              [
+                57,
+                11
+              ],
+              [
+                7,
+                70
+              ]
+            ]
+          },
+          "sample_count": {
+            "total": 145,
+            "real": 68,
+            "synthetic": 77
+          },
+          "pr_auc": 0.9071,
+          "brier_score": 0.1015,
+          "ece": 0.1085
+        }
+      },
+      "epoch_duration_sec": 400.12,
+      "peak_vram_reserved_mb": 4440.0,
+      "gpu_stats": {
+        "gpu_util_pct": 99.0,
+        "vram_used_mb": 4557.0,
+        "vram_total_mb": 6144.0,
+        "gpu_temp_c": 66.0
+      }
+    }
+  ]
+}
