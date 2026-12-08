@@ -1,0 +1,68 @@
+{
+  "best_candidate": "exp31F_diverse_refined_288",
+  "checkpoint_sha256": "bfc66c52e527bec8a26d30d6d14d17350bbb6944a8f678b52574a66aa7e43736",
+  "input_resolution_resolved": 288,
+  "temperature_resolved": 0.974612,
+  "v2_preserved_input_size": 224,
+  "all_modules_ok": true,
+  "demo_samples": {
+    "authentic_real.jpg": {
+      "v2": {
+        "input_size": 224,
+        "verdict": "likely_real",
+        "probability": 0.0,
+        "stability": 0.9999,
+        "spatial_ok": true,
+        "spectral_ok": true
+      },
+      "v3_1": {
+        "input_size": 288,
+        "verdict": "likely_real",
+        "probability": 0.0078,
+        "stability": 0.7871,
+        "spatial_ok": true,
+        "spectral_ok": true,
+        "metadata_ok": true
+      }
+    },
+    "synthetic_ai.jpg": {
+      "v2": {
+        "input_size": 224,
+        "verdict": "likely_ai_generated",
+        "probability": 1.0,
+        "stability": 1.0,
+        "spatial_ok": true,
+        "spectral_ok": true
+      },
+      "v3_1": {
+        "input_size": 288,
+        "verdict": "likely_ai_generated",
+        "probability": 0.9916,
+        "stability": 0.9994,
+        "spatial_ok": true,
+        "spectral_ok": true,
+        "metadata_ok": true
+      }
+    },
+    "borderline_uncertain.jpg": {
+      "v2": {
+        "input_size": 224,
+        "verdict": "uncertain",
+        "probability": 1.0,
+        "stability": 0.2552,
+        "spatial_ok": true,
+        "spectral_ok": true
+      },
+      "v3_1": {
+        "input_size": 288,
+        "verdict": "likely_ai_generated",
+        "probability": 0.9834,
+        "stability": 0.9917,
+        "spatial_ok": true,
+        "spectral_ok": true,
+        "metadata_ok": true
+      }
+    }
+  },
+  "elapsed_seconds": 499.35
+}

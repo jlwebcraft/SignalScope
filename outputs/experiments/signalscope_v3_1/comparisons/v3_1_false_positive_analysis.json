@@ -1,0 +1,166 @@
+{
+  "best_candidate": "exp31F_diverse_refined_288",
+  "checkpoint_sha256": "bfc66c52e527bec8a26d30d6d14d17350bbb6944a8f678b52574a66aa7e43736",
+  "temperature": 0.974612,
+  "internal_web_real_count": 100,
+  "internal_web_fp_count": 5,
+  "internal_web_fp_in_corridor": 1,
+  "internal_web_fps": [
+    {
+      "global_idx": 152702,
+      "web_cat": "paintings_and_illustration",
+      "orig_path": "what-color-paintings-sell-best.jpg",
+      "dims": "1534x949",
+      "format": "JPEG",
+      "p_cal": 0.7396,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "global_idx": 98548,
+      "web_cat": "general_photos_and_editorial",
+      "orig_path": "172711.jpg",
+      "dims": "867x1300",
+      "format": "JPEG",
+      "p_cal": 0.6867,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "global_idx": 131490,
+      "web_cat": "graphics_and_pngs",
+      "orig_path": "Animals-Names-Explore-List-of-100-Names-in-English.png",
+      "dims": "750x950",
+      "format": "PNG",
+      "p_cal": 0.679,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "global_idx": 131624,
+      "web_cat": "general_photos_and_editorial",
+      "orig_path": "bff24aa8-a7b3-4919-a9bc-17e1bf4452df.jpg",
+      "dims": "1000x556",
+      "format": "JPEG",
+      "p_cal": 0.6135,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "global_idx": 131601,
+      "web_cat": "paintings_and_illustration",
+      "orig_path": "arash-zia-artw3.jpg",
+      "dims": "1920x2549",
+      "format": "JPEG",
+      "p_cal": 0.5685,
+      "caught_by_uncertain_corridor": true
+    }
+  ],
+  "external_real_count": 4111,
+  "external_real_fp_count": 79,
+  "external_real_fp_rate": 0.0192,
+  "external_real_fp_in_corridor": 11,
+  "external_top_fps": [
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 1180,
+      "dims": "1084x872",
+      "p_cal": 0.9989,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 136,
+      "dims": "500x500",
+      "p_cal": 0.9899,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 1706,
+      "dims": "500x377",
+      "p_cal": 0.9895,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 1454,
+      "dims": "1000x667",
+      "p_cal": 0.9877,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 1322,
+      "dims": "500x405",
+      "p_cal": 0.9856,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 1012,
+      "dims": "375x500",
+      "p_cal": 0.9851,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 1374,
+      "dims": "500x500",
+      "p_cal": 0.9816,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 650,
+      "dims": "500x375",
+      "p_cal": 0.9796,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 766,
+      "dims": "500x375",
+      "p_cal": 0.9763,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 1510,
+      "dims": "100x80",
+      "p_cal": 0.9685,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 1630,
+      "dims": "500x401",
+      "p_cal": 0.9677,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 1432,
+      "dims": "500x500",
+      "p_cal": 0.9595,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "flickr30k_test",
+      "row_idx": 2216,
+      "dims": "224x336",
+      "p_cal": 0.9567,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 998,
+      "dims": "300x298",
+      "p_cal": 0.9505,
+      "caught_by_uncertain_corridor": false
+    },
+    {
+      "source_dataset": "tiny_genimage_val",
+      "row_idx": 1508,
+      "dims": "498x500",
+      "p_cal": 0.95,
+      "caught_by_uncertain_corridor": false
+    }
+  ]
+}

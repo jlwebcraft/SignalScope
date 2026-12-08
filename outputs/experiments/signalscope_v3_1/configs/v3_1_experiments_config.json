@@ -1,0 +1,42 @@
+{
+  "candidate_version": "signalscope-v3.1-candidate",
+  "winning_experiment": "exp31F_diverse_refined_288",
+  "architecture": "ConvNeXtTinyDetector",
+  "backbone": "convnext_tiny.in12k_ft_in1k",
+  "input_resolution": 288,
+  "micro_batch_size": 32,
+  "grad_accum_steps": 2,
+  "effective_batch_size": 64,
+  "optimizer": "AdamW",
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "scheduler": "CosineAnnealingLR(T_max=4, eta_min=1e-6)",
+  "precision": "AMP FP16",
+  "grad_clip_norm": 1.0,
+  "seed": 42,
+  "initialization": "Warm-start from exp31C_photo_resilient_aug_288 (41c42eb4a60b)",
+  "loss": "LabelSmoothedBCEWithLogitsLoss(smoothing=0.02) + fp_aware sample weights (1.15 real, 1.25 web/ext real)",
+  "excluded_cohorts": [
+    "composite_faces_600x600"
+  ],
+  "augmentations": [
+    "ResizeDownUpSim(p=0.12, scale=[0.70, 0.92])",
+    "ScreenshotSimTransform(p=0.10, blur=0.5, quality=[75, 88])",
+    "JPEGCompressionSim(p=0.55, quality=[60, 96])",
+    "RandomResizedCrop(288, scale=(0.72, 1.0), ratio=(0.85, 1.18))",
+    "RandomHorizontalFlip(p=0.50)",
+    "ColorJitter(brightness=0.10, contrast=0.10, saturation=0.10)",
+    "RandomApply(GaussianBlur(kernel=3, sigma=(0.1, 0.6)), p=0.10)"
+  ],
+  "calibration": {
+    "method": "Post-hoc Temperature Scaling (L-BFGS)",
+    "fitted_temperature": 0.974612,
+    "scaler_path": "outputs/experiments/signalscope_v3_1/calibration/temperature_scaler_v3_1.json",
+    "uncertainty_corridor": [0.40, 0.60],
+    "volatility_threshold": 0.60
+  },
+  "checkpoint": {
+    "path": "outputs/experiments/signalscope_v3_1/checkpoints/exp31F_diverse_refined_288/best_model.pt",
+    "sha256": "bfc66c52e527bec8a26d30d6d14d17350bbb6944a8f678b52574a66aa7e43736"
+  }
+}
