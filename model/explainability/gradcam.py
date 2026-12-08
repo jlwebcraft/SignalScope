@@ -166,14 +166,21 @@ def compute_spatial_attribution(
     model: ConvNeXtTinyDetector,
     image_pil: Image.Image,
     device: torch.device,
+    image_size: int = 224,
 ) -> Tuple[np.ndarray, Image.Image, float]:
     """Convenience helper computing Grad-CAM heatmap, visual overlay, and concentration.
+
+    Args:
+        model: Loaded ConvNeXtTinyDetector instance.
+        image_pil: Input RGB PIL image.
+        device: Inference device.
+        image_size: Spatial input resolution matching the model checkpoint (default 224).
 
     Returns:
         (heatmap_2d, overlay_pil, concentration_score)
     """
     gradcam = GradCAM(model)
-    tf = get_default_transforms(image_size=224, is_training=False)
+    tf = get_default_transforms(image_size=image_size, is_training=False)
     x_tensor = tf(image_pil).unsqueeze(0).to(device)
 
     heatmap_2d = gradcam.generate_heatmap(x_tensor)
